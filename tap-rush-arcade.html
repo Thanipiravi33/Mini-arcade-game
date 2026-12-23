@@ -1,0 +1,2592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tap Rush Arcade — Fast One-Touch Mini-Games</title>
+  <meta name="description" content="Play Color Dash, Stack Snap, and Number Ninja instantly. Vibrant, mobile-first one-touch arcade mini-games with daily challenges, local best scores, and zero sign-up." />
+  <meta name="theme-color" content="#0F1320" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tap Rush" />
+
+  <style>:root{--bg:#0f1320;--bg-elevated:#171e32;--surface:#1d253d;--surface-hi:#25304d;--surface-deep:#0b0e18;--border:rgba(255,253,247,0.09);--border-strong:rgba(255,253,247,0.16);--ink:#fffdf7;--ink-muted:#9eb0d1;--ink-dim:#6f81a6;--coral:#ff4d5e;--coral-hi:#ff6b79;--coral-bevel:#b82334;--coral-soft:rgba(255,77,94,0.16);--amber:#ffb703;--amber-hi:#ffca3a;--amber-bevel:#b37800;--amber-soft:rgba(255,183,3,0.16);--mint:#00d9a3;--mint-hi:#34ecc0;--mint-bevel:#008c68;--mint-soft:rgba(0,217,163,0.15);--sky:#2d9cff;--sky-hi:#5eb4ff;--sky-bevel:#1361ab;--sky-soft:rgba(45,156,255,0.16);--success:var(--mint);--warning:var(--amber);--danger:var(--coral);--font-display:'Bricolage Grotesque',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--radius-xs:10px;--radius-sm:14px;--radius-md:20px;--radius-lg:26px;--radius-pill:999px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);--shadow-card:0 6px 0 #090c15,0 14px 28px rgba(0,0,0,0.34),inset 0 1px 0 rgba(255,255,255,0.09);--shadow-inset:inset 0 2px 6px rgba(0,0,0,0.35);--app-max-w:540px;}*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}html,body{margin:0;padding:0;min-height:100%;background-color:var(--bg);color:var(--ink);font-family:var(--font-display);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overscroll-behavior:none;}body{min-height:100dvh;background-image:radial-gradient(ellipse 90% 55% at 50% -10%,rgba(45,156,255,0.14),transparent 62%),radial-gradient(ellipse 70% 50% at 100% 100%,rgba(255,77,94,0.1),transparent 60%),radial-gradient(ellipse 60% 45% at 0% 90%,rgba(0,217,163,0.08),transparent 60%);background-attachment:fixed;display:flex;flex-direction:column;align-items:center;}body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:0.035;background-image:radial-gradient(var(--ink) 0.75px,transparent 0.75px);background-size:20px 20px;z-index:0;}button,a,input{font:inherit;color:inherit;}button{cursor:pointer;touch-action:manipulation;border:none;background:none;}:focus-visible{outline:3px solid var(--amber);outline-offset:2px;}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}[hidden]{display:none !important;}.app-shell{position:relative;z-index:1;width:100%;max-width:var(--app-max-w);min-height:100dvh;display:flex;flex-direction:column;padding-top:calc(12px + var(--safe-top));padding-bottom:calc(16px + var(--safe-bottom));padding-left:calc(14px + var(--safe-left));padding-right:calc(14px + var(--safe-right));}@media (min-width:640px){.app-shell{padding-top:calc(20px + var(--safe-top));padding-bottom:calc(24px + var(--safe-bottom));padding-left:20px;padding-right:20px;}}.skip-link{position:absolute;top:-60px;left:16px;background:var(--amber);color:#111521;font-weight:800;padding:8px 14px;border-radius:var(--radius-xs);z-index:100;text-decoration:none;}.skip-link:focus{top:12px;}.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;min-height:44px;}.brand-btn{display:inline-flex;align-items:center;gap:10px;text-align:left;padding:4px 6px 4px 0;border-radius:var(--radius-sm);}.brand-mark{width:38px;height:38px;border-radius:11px;overflow:hidden;flex-shrink:0;box-shadow:0 3px 0 #090c15,0 0 0 1px rgba(255,255,255,0.14);}.brand-mark img{width:100%;height:100%;object-fit:cover;display:block;}.brand-text{display:flex;flex-direction:column;line-height:1;}.brand-title{font-size:1.12rem;font-weight:800;letter-spacing:-0.02em;color:var(--ink);}.brand-sub{font-family:var(--font-mono);font-size:0.64rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-top:2px;}.topbar-actions{display:flex;align-items:center;gap:8px;}.icon-btn{width:42px;height:42px;border-radius:13px;background:var(--surface);color:var(--ink);border:1px solid var(--border);box-shadow:0 3px 0 #090c15,inset 0 1px 0 rgba(255,255,255,0.08);display:inline-flex;align-items:center;justify-content:center;transition:transform 90ms ease,box-shadow 90ms ease,background 120ms ease;}.icon-btn:hover{background:var(--surface-hi);}.icon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #090c15;}.icon-btn.is-off{color:var(--ink-dim);opacity:0.78;}.icon-btn svg{width:20px;height:20px;}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 18px;border-radius:var(--radius-sm);font-weight:800;font-size:0.98rem;letter-spacing:-0.01em;transition:transform 90ms ease,box-shadow 90ms ease,filter 120ms ease;user-select:none;}.btn svg{width:19px;height:19px;flex-shrink:0;}.btn-primary{background:var(--amber);color:#141824;box-shadow:0 5px 0 var(--amber-bevel),inset 0 2px 0 rgba(255,255,255,0.35);}.btn-primary:hover{filter:brightness(1.06);}.btn-primary:active{transform:translateY(4px);box-shadow:0 1px 0 var(--amber-bevel);}.btn-mint{background:var(--mint);color:#062119;box-shadow:0 5px 0 var(--mint-bevel),inset 0 2px 0 rgba(255,255,255,0.35);}.btn-mint:active{transform:translateY(4px);box-shadow:0 1px 0 var(--mint-bevel);}.btn-coral{background:var(--coral);color:#fffdf7;box-shadow:0 5px 0 var(--coral-bevel),inset 0 2px 0 rgba(255,255,255,0.28);}.btn-coral:active{transform:translateY(4px);box-shadow:0 1px 0 var(--coral-bevel);}.btn-sky{background:var(--sky);color:#06182c;box-shadow:0 5px 0 var(--sky-bevel),inset 0 2px 0 rgba(255,255,255,0.32);}.btn-sky:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sky-bevel);}.btn-secondary{background:var(--surface);color:var(--ink);border:1px solid var(--border-strong);box-shadow:0 4px 0 #090c15,inset 0 1px 0 rgba(255,255,255,0.08);}.btn-secondary:hover{background:var(--surface-hi);}.btn-secondary:active{transform:translateY(3px);box-shadow:0 1px 0 #090c15;}.btn-ghost{background:transparent;color:var(--ink-muted);min-height:40px;padding:8px 12px;font-weight:700;font-size:0.9rem;}.btn-ghost:hover{color:var(--ink);background:rgba(255,255,255,0.05);}.btn-block{width:100%;}.view{display:none;flex:1;flex-direction:column;animation:viewEnter 220ms cubic-bezier(0.22,1,0.36,1);}.view.is-active{display:flex;}@keyframes viewEnter{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}.hero-card{margin-bottom:14px;}.hero-heading{font-size:clamp(1.95rem,6.2vw,2.55rem);font-weight:900;line-height:1.02;letter-spacing:-0.035em;margin:4px 0 8px;}.hero-heading .accent{color:var(--amber);}.hero-sub{margin:0;color:var(--ink-muted);font-size:0.96rem;line-height:1.45;max-width:44ch;}.daily-card{background:linear-gradient(135deg,rgba(255,183,3,0.16) 0%,rgba(255,77,94,0.11) 100%),var(--surface);border:1px solid rgba(255,183,3,0.34);border-radius:var(--radius-md);padding:14px 16px;box-shadow:var(--shadow-card);margin-bottom:16px;display:flex;flex-direction:column;gap:12px;}.daily-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}.daily-label{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--amber);}.daily-date{font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);font-weight:600;}.daily-body{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}.daily-info h2{margin:0;font-size:1.12rem;font-weight:800;letter-spacing:-0.02em;}.daily-info p{margin:3px 0 0;font-size:0.85rem;color:var(--ink-muted);}.daily-best{font-family:var(--font-mono);font-size:0.8rem;font-weight:700;color:var(--mint);margin-top:4px;}.daily-card .btn{min-height:44px;padding:10px 18px;font-size:0.92rem;white-space:nowrap;}.section-label{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 10px;font-family:var(--font-mono);font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);}.game-list{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}.game-card{width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;box-shadow:var(--shadow-card);display:flex;align-items:center;gap:14px;transition:transform 110ms ease,box-shadow 110ms ease,background 120ms ease,border-color 120ms ease;}.game-card:hover{background:var(--surface-hi);border-color:var(--border-strong);transform:translateY(-2px);box-shadow:0 8px 0 #090c15,0 18px 30px rgba(0,0,0,0.36),inset 0 1px 0 rgba(255,255,255,0.1);}.game-card:active{transform:translateY(4px);box-shadow:0 2px 0 #090c15,inset 0 1px 0 rgba(255,255,255,0.06);}.game-tile{width:60px;height:60px;border-radius:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;}.game-tile svg{width:32px;height:32px;}.game-tile.coral{background:var(--coral);color:#fffdf7;box-shadow:0 4px 0 var(--coral-bevel),inset 0 2px 0 rgba(255,255,255,0.28);}.game-tile.sky{background:var(--sky);color:#06182c;box-shadow:0 4px 0 var(--sky-bevel),inset 0 2px 0 rgba(255,255,255,0.34);}.game-tile.mint{background:var(--mint);color:#062119;box-shadow:0 4px 0 var(--mint-bevel),inset 0 2px 0 rgba(255,255,255,0.34);}.game-card-body{flex:1;min-width:0;}.game-card-title{margin:0;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;}.game-card-desc{margin:3px 0 6px;font-size:0.85rem;color:var(--ink-muted);line-height:1.32;}.game-card-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--font-mono);font-size:0.74rem;font-weight:700;}.meta-best{color:var(--amber);}.meta-tag{color:var(--ink-muted);background:rgba(255,255,255,0.06);padding:2px 7px;border-radius:6px;}.game-card-arrow{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;color:var(--ink);flex-shrink:0;}.stats-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}.stat-box{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 8px;text-align:center;box-shadow:var(--shadow-inset);}.stat-val{font-family:var(--font-mono);font-size:1.15rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;}.stat-lbl{font-size:0.7rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;font-weight:700;}.bottom-nav{position:sticky;bottom:calc(10px + var(--safe-bottom));z-index:30;margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(23,30,50,0.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border-strong);border-radius:var(--radius-md);padding:6px;box-shadow:0 5px 0 #090c15,0 12px 28px rgba(0,0,0,0.48);}.nav-btn{min-height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:0.85rem;font-weight:800;color:var(--ink-muted);transition:background 120ms ease,color 120ms ease;}.nav-btn svg{width:18px;height:18px;}.nav-btn:hover{color:var(--ink);}.nav-btn.is-active{background:var(--surface-hi);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,0.1);}.install-banner{display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--sky-soft);border:1px solid rgba(45,156,255,0.35);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:14px;font-size:0.85rem;}.install-banner.is-visible{display:flex;}.install-banner strong{color:var(--ink);}.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}.hud-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;text-align:center;box-shadow:0 3px 0 #090c15,inset 0 1px 0 rgba(255,255,255,0.06);}.hud-label{font-family:var(--font-mono);font-size:0.65rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink-muted);}.hud-value{font-family:var(--font-mono);font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.15;margin-top:2px;}.hud-value.amber{color:var(--amber);}.hud-value.mint{color:var(--mint);}.game-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;min-height:36px;}.streak-badge{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-pill);padding:5px 12px;font-family:var(--font-mono);font-size:0.78rem;font-weight:800;color:var(--ink-muted);transition:transform 150ms ease,background 150ms ease,color 150ms ease;}.streak-badge.is-hot{background:var(--amber);color:#141824;border-color:transparent;transform:scale(1.06);}.daily-pill{display:none;align-items:center;gap:5px;background:var(--amber-soft);color:var(--amber);border:1px solid rgba(255,183,3,0.35);border-radius:var(--radius-pill);padding:4px 10px;font-family:var(--font-mono);font-size:0.72rem;font-weight:700;text-transform:uppercase;}.daily-pill.is-visible{display:inline-flex;}.toolbar-btns{display:flex;align-items:center;gap:6px;}.mini-btn{height:36px;min-width:36px;padding:0 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);box-shadow:0 3px 0 #090c15;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:0.78rem;font-weight:800;color:var(--ink);}.mini-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #090c15;}.mini-btn svg{width:16px;height:16px;}.arena{position:relative;flex:1;min-height:410px;max-height:620px;background:var(--surface-deep);border:1px solid var(--border-strong);border-radius:var(--radius-lg);box-shadow:inset 0 4px 14px rgba(0,0,0,0.5),0 6px 0 #070911;overflow:hidden;display:flex;flex-direction:column;user-select:none;touch-action:manipulation;}.arena.is-shaking{animation:arenaShake 260ms cubic-bezier(0.36,0.07,0.19,0.97);}.arena.is-flash-good{box-shadow:inset 0 0 0 3px var(--mint),inset 0 4px 14px rgba(0,0,0,0.45),0 6px 0 #070911;}.arena.is-flash-bad{box-shadow:inset 0 0 0 3px var(--coral),inset 0 4px 14px rgba(0,0,0,0.45),0 6px 0 #070911;}@keyframes arenaShake{0%,100%{transform:translateX(0);}20%{transform:translateX(-7px);}45%{transform:translateX(7px);}70%{transform:translateX(-4px);}85%{transform:translateX(3px);}}.game-stage{position:relative;flex:1;width:100%;height:100%;display:flex;flex-direction:column;padding:16px;}.float-feedback{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);pointer-events:none;z-index:15;font-size:1.55rem;font-weight:900;letter-spacing:-0.02em;text-shadow:0 3px 0 rgba(0,0,0,0.55);animation:floatPop 650ms cubic-bezier(0.16,1,0.3,1) forwards;white-space:nowrap;}@keyframes floatPop{0%{opacity:0;transform:translate(-50%,-25%) scale(0.6);}25%{opacity:1;transform:translate(-50%,-55%) scale(1.12);}100%{opacity:0;transform:translate(-50%,-115%) scale(0.95);}}.timer-track{width:100%;height:12px;border-radius:var(--radius-pill);background:rgba(255,255,255,0.08);overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,0.45);margin-bottom:14px;flex-shrink:0;}.timer-fill{height:100%;width:100%;border-radius:var(--radius-pill);background:var(--mint);transform-origin:left center;transition:background-color 140ms ease;}.timer-fill.is-warn{background:var(--amber);}.timer-fill.is-danger{background:var(--coral);}.cd-prompt-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:6px 0 12px;}.cd-hint{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);font-weight:700;}.cd-swatch{width:min(170px,44vw);height:min(116px,28vw);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 7px 0 rgba(0,0,0,0.38),inset 0 3px 0 rgba(255,255,255,0.28);transition:transform 140ms cubic-bezier(0.22,1,0.36,1);}.cd-swatch.is-pop{animation:swatchPop 180ms ease;}@keyframes swatchPop{0%{transform:scale(0.84);}70%{transform:scale(1.06);}100%{transform:scale(1);}}.cd-swatch-shape{width:34px;height:34px;color:rgba(15,19,32,0.85);}.cd-word{font-size:clamp(1.55rem,6vw,2.15rem);font-weight:900;letter-spacing:-0.02em;line-height:1.05;text-transform:uppercase;}.cd-mode-tag{font-family:var(--font-mono);font-size:0.7rem;font-weight:700;padding:3px 9px;border-radius:var(--radius-pill);background:rgba(255,183,3,0.16);color:var(--amber);}.cd-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%;margin-top:auto;}.cd-pad{min-height:82px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:1rem;font-weight:900;letter-spacing:0.03em;text-transform:uppercase;transition:transform 70ms ease,box-shadow 70ms ease,filter 100ms ease;box-shadow:0 6px 0 var(--pad-bevel,#111),inset 0 3px 0 rgba(255,255,255,0.3);}.cd-pad:hover{filter:brightness(1.07);}.cd-pad:active{transform:translateY(5px);box-shadow:0 1px 0 var(--pad-bevel,#111);}.cd-pad svg{width:26px;height:26px;}.cd-lives{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;}.life-dot{width:12px;height:12px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 2px rgba(255,77,94,0.25);transition:transform 160ms ease,opacity 160ms ease;}.life-dot.is-lost{background:rgba(255,255,255,0.14);box-shadow:none;transform:scale(0.75);}.ss-stage{padding:0 !important;position:relative;}.ss-canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:manipulation;}.ss-overlay-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(15,19,32,0.8);border:1px solid var(--border-strong);border-radius:var(--radius-pill);padding:6px 14px;font-family:var(--font-mono);font-size:0.74rem;font-weight:700;color:var(--ink);pointer-events:none;white-space:nowrap;}.nn-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}.nn-target{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:6px 12px;font-weight:800;font-size:0.88rem;}.nn-target strong{font-family:var(--font-mono);font-size:1.25rem;color:var(--mint);}.nn-time-readout{font-family:var(--font-mono);font-size:1.05rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;}.nn-grid{flex:1;display:grid;gap:9px;align-content:center;justify-content:center;}.nn-tile{aspect-ratio:1 / 1;min-height:54px;border-radius:14px;background:var(--surface-hi);border:1px solid var(--border-strong);box-shadow:0 5px 0 #090c15,inset 0 2px 0 rgba(255,255,255,0.12);font-family:var(--font-mono);font-size:clamp(1.15rem,4.6vw,1.55rem);font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:center;transition:transform 80ms ease,box-shadow 80ms ease,background 120ms ease,opacity 180ms ease;}.nn-tile:hover:not(:disabled){background:#2e3b5e;}.nn-tile:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #090c15;}.nn-tile.is-cleared{background:var(--mint-soft);border-color:rgba(0,217,163,0.35);color:var(--mint);box-shadow:none;opacity:0.42;transform:scale(0.92);cursor:default;}.nn-tile.is-wrong{background:var(--coral);color:var(--ink);box-shadow:0 4px 0 var(--coral-bevel);animation:tileShake 220ms ease;}@keyframes tileShake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}.overlay{position:absolute;inset:0;z-index:20;background:rgba(11,14,24,0.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 20px;gap:14px;animation:overlayIn 180ms ease;}.overlay[hidden]{display:none !important;}@keyframes overlayIn{from{opacity:0;}to{opacity:1;}}.overlay-icon{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 0 rgba(0,0,0,0.45),inset 0 2px 0 rgba(255,255,255,0.3);}.overlay-icon svg{width:30px;height:30px;}.overlay-title{margin:0;font-size:1.65rem;font-weight:900;letter-spacing:-0.03em;}.overlay-desc{margin:0;color:var(--ink-muted);font-size:0.93rem;line-height:1.45;max-width:32ch;}.new-best-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:var(--radius-pill);background:var(--amber);color:#141824;font-family:var(--font-mono);font-size:0.78rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;box-shadow:0 3px 0 var(--amber-bevel);}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:320px;}.result-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 6px;}.result-val{font-family:var(--font-mono);font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums;}.result-lbl{font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;}.overlay-actions{display:flex;flex-direction:column;gap:10px;width:100%;max-width:280px;margin-top:4px;}.overlay-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}.panel-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;box-shadow:var(--shadow-card);margin-bottom:14px;}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;}.panel-title{margin:0;font-size:1.25rem;font-weight:900;letter-spacing:-0.025em;}.demo-badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:0.68rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;background:var(--amber-soft);color:var(--amber);border:1px solid rgba(255,183,3,0.35);padding:4px 9px;border-radius:var(--radius-pill);}.panel-note{margin:0 0 12px;font-size:0.84rem;color:var(--ink-muted);line-height:1.45;}.tab-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg-elevated);border-radius:12px;padding:4px;margin-bottom:14px;}.tab-btn{min-height:38px;border-radius:9px;padding:0 6px;font-size:clamp(0.72rem,3.2vw,0.82rem);font-weight:800;white-space:nowrap;color:var(--ink-muted);transition:background 120ms ease,color 120ms ease;}.tab-btn.is-active{background:var(--surface-hi);color:var(--ink);}.lb-list{display:flex;flex-direction:column;gap:8px;}.lb-row{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:12px;padding:10px 12px;}.lb-row.is-you{border-color:rgba(0,217,163,0.5);background:var(--mint-soft);}.lb-rank{font-family:var(--font-mono);font-weight:800;font-size:0.9rem;text-align:center;color:var(--ink-muted);}.lb-row.is-top .lb-rank{color:var(--amber);}.lb-name{font-weight:800;font-size:0.92rem;display:flex;align-items:center;gap:6px;}.lb-sub{font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-muted);margin-top:2px;}.lb-score{font-family:var(--font-mono);font-weight:800;font-size:1.02rem;font-variant-numeric:tabular-nums;color:var(--ink);}.about-list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none;}.about-item{background:var(--bg-elevated);border:1px solid var(--border);border-radius:12px;padding:12px;}.about-item h3{margin:0 0 4px;font-size:0.95rem;font-weight:800;}.about-item p{margin:0;font-size:0.85rem;color:var(--ink-muted);line-height:1.45;}.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}.toggle-row:last-child{border-bottom:none;}.toggle-row label{font-weight:700;font-size:0.92rem;}.toggle-row small{display:block;color:var(--ink-muted);font-size:0.78rem;}.switch{position:relative;width:50px;height:28px;flex-shrink:0;border-radius:var(--radius-pill);background:var(--bg-elevated);border:1px solid var(--border-strong);transition:background 150ms ease;}.switch::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--ink-muted);transition:transform 150ms ease,background 150ms ease;}.switch[aria-checked='true']{background:var(--mint);border-color:transparent;}.switch[aria-checked='true']::after{transform:translateX(22px);background:#062119;}.toast{position:fixed;left:50%;bottom:calc(22px + var(--safe-bottom));transform:translate(-50%,16px);background:#fffdf7;color:#111521;font-weight:800;font-size:0.88rem;padding:10px 18px;border-radius:var(--radius-pill);box-shadow:0 8px 24px rgba(0,0,0,0.45);z-index:60;opacity:0;pointer-events:none;transition:opacity 160ms ease,transform 180ms cubic-bezier(0.22,1,0.36,1);max-width:calc(100vw - 32px);text-align:center;}.toast.is-visible{opacity:1;transform:translate(-50%,0);}@media (max-height:680px){.arena{min-height:360px;}.cd-pad{min-height:70px;}}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}</style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <button id="brandHomeBtn" class="brand-btn" type="button" aria-label="Tap Rush Arcade home">
+        <span class="brand-mark">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJUYXAgUnVzaCBBcmNhZGUgaWNvbiI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzBGMTMyMCIvPgogIDxyZWN0IHg9IjIwIiB5PSIzNCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiByeD0iMTIiIHRyYW5zZm9ybT0icm90YXRlKC0xMCA0MiA1NikiIGZpbGw9IiNDOTI5M0IiLz4KICA8cmVjdCB4PSIyMCIgeT0iMzAiIHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEyIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgNDIgNTIpIiBmaWxsPSIjRkY0RDVFIi8+CiAgPHJlY3QgeD0iNjQiIHk9IjQyIiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMiIgdHJhbnNmb3JtPSJyb3RhdGUoOCA4NiA2NCkiIGZpbGw9IiNDNDgzMDAiLz4KICA8cmVjdCB4PSI2NCIgeT0iMzgiIHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEyIiB0cmFuc2Zvcm09InJvdGF0ZSg4IDg2IDYwKSIgZmlsbD0iI0ZGQjcwMyIvPgogIDxyZWN0IHg9IjQwIiB5PSI2NiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiByeD0iMTIiIHRyYW5zZm9ybT0icm90YXRlKDE0IDYyIDg4KSIgZmlsbD0iIzAwOTk3MiIvPgogIDxyZWN0IHg9IjQwIiB5PSI2MiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiByeD0iMTIiIHRyYW5zZm9ybT0icm90YXRlKDE0IDYyIDg0KSIgZmlsbD0iIzAwRDlBMyIvPgogIDxwYXRoIGQ9Ik03NCAxOEw0NCA2OGgyMGwtMTAgNDIgMzYtNTRINjhMNzQgMTh6IiBmaWxsPSIjRkZGREY3IiBzdHJva2U9IiMwRjEzMjAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik03MiAyNEw0OSA2NmgxOGwtOCAzNCAyOS00Nkg2Nkw3MiAyNHoiIGZpbGw9IiNGRkI3MDMiLz4KPC9zdmc+" alt="" width="38" height="38" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">TAP RUSH</span>
+          <span class="brand-sub">Arcade</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button id="soundToggleBtn" class="icon-btn" type="button" aria-label="Mute sound effects" aria-pressed="true" title="Toggle sound">
+          <svg id="soundIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button id="backHomeBtn" class="icon-btn" type="button" aria-label="Back to arcade home" title="Home" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="mainContent" style="display:flex;flex:1;flex-direction:column;">
+      <!-- HOME VIEW -->
+      <section id="viewHome" class="view is-active" aria-label="Arcade Home">
+        <div class="hero-card">
+          <h1 class="hero-heading">Tap fast.<br /><span class="accent">Beat your best.</span></h1>
+          <p class="hero-sub">Three snappy one-touch mini-games. Play instantly, no account needed.</p>
+        </div>
+
+        <div id="installBanner" class="install-banner" role="region" aria-label="Install app">
+          <span><strong>Install Tap Rush</strong> for instant offline play.</span>
+          <button id="installAppBtn" class="btn btn-sky" type="button" style="min-height:36px;padding:6px 12px;font-size:0.82rem;">Install</button>
+        </div>
+
+        <!-- Daily Challenge Card -->
+        <section class="daily-card" aria-labelledby="dailyHeading">
+          <div class="daily-top">
+            <span class="daily-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+              </svg>
+              Daily Challenge
+            </span>
+            <span id="dailyDateLabel" class="daily-date">—</span>
+          </div>
+          <div class="daily-body">
+            <div class="daily-info">
+              <h2 id="dailyHeading">Loading today’s rush…</h2>
+              <p id="dailyTwistText">Seeded by today’s date.</p>
+              <div id="dailyBestText" class="daily-best">Today’s best: 0</div>
+            </div>
+            <button id="playDailyBtn" class="btn btn-primary" type="button">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              Play Daily
+            </button>
+          </div>
+        </section>
+
+        <!-- Game Selector -->
+        <div class="section-label">
+          <span>Arcade Games</span>
+          <span>1-Touch Controls</span>
+        </div>
+
+        <div class="game-list">
+          <button id="launchColorDash" class="game-card" type="button" data-game="colorDash">
+            <span class="game-tile coral" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="11" cy="11" r="5" fill="#FFFDF7"/>
+                <polygon points="21,6 26,11 21,16 16,11" fill="#1C070A" opacity="0.82"/>
+                <polygon points="11,16 16,25 6,25" fill="#1C070A" opacity="0.82"/>
+                <rect x="17" y="17" width="9" height="9" rx="2" fill="#FFFDF7"/>
+              </svg>
+            </span>
+            <span class="game-card-body">
+              <span class="game-card-title">Color Dash</span>
+              <span class="game-card-desc">Tap the matching color before time runs out. Decoy words raise the heat.</span>
+              <span class="game-card-meta">
+                <span class="meta-best" id="bestColorDash">BEST 0</span>
+                <span class="meta-tag">Speed</span>
+                <span class="meta-tag">Keys 1–4</span>
+              </span>
+            </span>
+            <span class="game-card-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </span>
+          </button>
+
+          <button id="launchStackSnap" class="game-card" type="button" data-game="stackSnap">
+            <span class="game-tile sky" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="21" width="24" height="6" rx="2" fill="#06182C"/>
+                <rect x="7" y="13" width="18" height="6" rx="2" fill="#FFFDF7"/>
+                <rect x="11" y="5" width="12" height="6" rx="2" fill="#06182C" opacity="0.85"/>
+              </svg>
+            </span>
+            <span class="game-card-body">
+              <span class="game-card-title">Stack Snap</span>
+              <span class="game-card-desc">Drop moving blocks to build the tallest aligned tower. Chasing perfect streaks.</span>
+              <span class="game-card-meta">
+                <span class="meta-best" id="bestStackSnap">BEST 0</span>
+                <span class="meta-tag">Timing</span>
+                <span class="meta-tag">Tap / Space</span>
+              </span>
+            </span>
+            <span class="game-card-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </span>
+          </button>
+
+          <button id="launchNumberNinja" class="game-card" type="button" data-game="numberNinja">
+            <span class="game-tile mint" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="4" width="10.5" height="10.5" rx="3" fill="#062119"/>
+                <rect x="17.5" y="4" width="10.5" height="10.5" rx="3" fill="#FFFDF7"/>
+                <rect x="4" y="17.5" width="10.5" height="10.5" rx="3" fill="#FFFDF7"/>
+                <rect x="17.5" y="17.5" width="10.5" height="10.5" rx="3" fill="#062119" opacity="0.85"/>
+                <text x="9.2" y="12.2" text-anchor="middle" fill="#FFFDF7" font-family="JetBrains Mono, monospace" font-weight="800" font-size="8">1</text>
+                <text x="22.7" y="12.2" text-anchor="middle" fill="#062119" font-family="JetBrains Mono, monospace" font-weight="800" font-size="8">2</text>
+                <text x="9.2" y="25.7" text-anchor="middle" fill="#062119" font-family="JetBrains Mono, monospace" font-weight="800" font-size="8">3</text>
+                <text x="22.7" y="25.7" text-anchor="middle" fill="#FFFDF7" font-family="JetBrains Mono, monospace" font-weight="800" font-size="8">4</text>
+              </svg>
+            </span>
+            <span class="game-card-body">
+              <span class="game-card-title">Number Ninja</span>
+              <span class="game-card-desc">Tap numbered tiles in ascending order under pressure. Avoid wrong-tap penalties.</span>
+              <span class="game-card-meta">
+                <span class="meta-best" id="bestNumberNinja">BEST 0</span>
+                <span class="meta-tag">Focus</span>
+                <span class="meta-tag">Ascending</span>
+              </span>
+            </span>
+            <span class="game-card-arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- Local Progress Strip -->
+        <div class="stats-strip" aria-label="Local arcade stats">
+          <div class="stat-box">
+            <div id="statTotalBest" class="stat-val">0</div>
+            <div class="stat-lbl">Combined</div>
+          </div>
+          <div class="stat-box">
+            <div id="statBestStreak" class="stat-val">0</div>
+            <div class="stat-lbl">Best Streak</div>
+          </div>
+          <div class="stat-box">
+            <div id="statTotalRuns" class="stat-val">0</div>
+            <div class="stat-lbl">Runs Played</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAY VIEW -->
+      <section id="viewPlay" class="view" aria-label="Game Arena">
+        <div class="hud" role="status" aria-live="polite">
+          <div class="hud-item">
+            <div class="hud-label">Score</div>
+            <div id="hudScore" class="hud-value">0</div>
+          </div>
+          <div class="hud-item">
+            <div class="hud-label">Best</div>
+            <div id="hudBest" class="hud-value amber">0</div>
+          </div>
+          <div class="hud-item">
+            <div class="hud-label">Level</div>
+            <div id="hudLevel" class="hud-value mint">1</div>
+          </div>
+        </div>
+
+        <div class="game-toolbar">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span id="streakBadge" class="streak-badge">STREAK 0</span>
+            <span id="dailyPill" class="daily-pill">Daily</span>
+          </div>
+          <div class="toolbar-btns">
+            <button id="pauseGameBtn" class="mini-btn" type="button" aria-label="Pause game">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              <span>Pause</span>
+            </button>
+            <button id="restartGameBtn" class="mini-btn" type="button" aria-label="Restart game">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="gameArena" class="arena">
+          <div id="gameStage" class="game-stage"></div>
+
+          <!-- Ready / Onboarding Overlay -->
+          <div id="overlayReady" class="overlay" hidden>
+            <div id="readyIcon" class="overlay-icon"></div>
+            <span id="readyDailyBadge" class="demo-badge" hidden>Daily Seed Active</span>
+            <h2 id="readyTitle" class="overlay-title">Ready?</h2>
+            <p id="readyDesc" class="overlay-desc">Instructions</p>
+            <div class="overlay-actions">
+              <button id="startRunBtn" class="btn btn-primary btn-block" type="button">Start Playing</button>
+              <button id="readyHomeBtn" class="btn btn-ghost btn-block" type="button">Back to Arcade</button>
+            </div>
+          </div>
+
+          <!-- Pause Overlay -->
+          <div id="overlayPause" class="overlay" hidden>
+            <h2 class="overlay-title">Paused</h2>
+            <p class="overlay-desc">Take a breath. Your run is frozen right where you left it.</p>
+            <div class="overlay-actions">
+              <button id="resumeRunBtn" class="btn btn-mint btn-block" type="button">Resume</button>
+              <div class="overlay-row">
+                <button id="pauseRestartBtn" class="btn btn-secondary" type="button">Restart</button>
+                <button id="pauseHomeBtn" class="btn btn-secondary" type="button">Home</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game Over Overlay -->
+          <div id="overlayGameOver" class="overlay" hidden>
+            <span id="newBestBadge" class="new-best-badge" hidden>New Best Score!</span>
+            <h2 class="overlay-title">Run Over</h2>
+            <p id="gameOverSubtitle" class="overlay-desc">Nice hustle!</p>
+            <div class="result-grid">
+              <div class="result-box">
+                <div id="resScore" class="result-val">0</div>
+                <div class="result-lbl">Score</div>
+              </div>
+              <div class="result-box">
+                <div id="resBest" class="result-val" style="color:var(--amber);">0</div>
+                <div class="result-lbl">Best</div>
+              </div>
+              <div class="result-box">
+                <div id="resExtra" class="result-val" style="color:var(--mint);">0</div>
+                <div id="resExtraLbl" class="result-lbl">Streak</div>
+              </div>
+            </div>
+            <div class="overlay-actions">
+              <button id="replayRunBtn" class="btn btn-primary btn-block" type="button">Play Again</button>
+              <div class="overlay-row">
+                <button id="shareScoreBtn" class="btn btn-sky" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                  </svg>
+                  Share
+                </button>
+                <button id="overHomeBtn" class="btn btn-secondary" type="button">Home</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEADERBOARD VIEW -->
+      <section id="viewRankings" class="view" aria-label="Local Leaderboard">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h1 class="panel-title">Rankings</h1>
+            <span class="demo-badge">Local / Demo Only</span>
+          </div>
+          <p class="panel-note">
+            These boards combine your personal scores saved in this browser with clearly labeled <strong>demo benchmark</strong> targets. No fake global rankings and no account required.
+          </p>
+
+          <div class="tab-strip" role="tablist" aria-label="Select game rankings">
+            <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-lb-tab="colorDash">Color Dash</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-lb-tab="stackSnap">Stack Snap</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-lb-tab="numberNinja">Number Ninja</button>
+          </div>
+
+          <div id="leaderboardList" class="lb-list" role="region" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ABOUT / PRIVACY VIEW -->
+      <section id="viewAbout" class="view" aria-label="Settings, Privacy, and About">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h1 class="panel-title">Preferences</h1>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <label for="prefSoundBtn">Arcade Sound Effects</label>
+              <small>Synthesized chimes, snaps, and buzzes via Web Audio.</small>
+            </div>
+            <button id="prefSoundBtn" class="switch" type="button" role="switch" aria-checked="true" aria-label="Arcade sound effects"></button>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <label for="prefHapticsBtn">Haptic Feedback</label>
+              <small>Short vibration pulses on supported touch devices.</small>
+            </div>
+            <button id="prefHapticsBtn" class="switch" type="button" role="switch" aria-checked="true" aria-label="Haptic feedback"></button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2 class="panel-title">Privacy &amp; About</h2>
+          </div>
+          <ul class="about-list">
+            <li class="about-item">
+              <h3>100% Local &amp; Private</h3>
+              <p>Tap Rush Arcade runs entirely on your device. No accounts, no tracking cookies, and no personal data sent to any server.</p>
+            </li>
+            <li class="about-item">
+              <h3>Local Persistence &amp; Daily Seed</h3>
+              <p>Best scores, run history, and preferences stay in your browser’s localStorage. Daily Challenges are generated deterministically from today’s date.</p>
+            </li>
+            <li class="about-item">
+              <h3>Accessible Controls</h3>
+              <p>Color Dash adds distinct shapes alongside colors. Desktop shortcuts: <code>1–4</code> Color Dash, <code>Space</code> Stack Snap, <code>P</code> Pause, <code>R</code> Restart, <code>Esc</code> Back.</p>
+            </li>
+          </ul>
+          <div style="margin-top:14px;">
+            <button id="resetScoresBtn" class="btn btn-secondary btn-block" type="button">Reset Local Scores</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottomNav" class="bottom-nav" aria-label="Primary navigation">
+      <button class="nav-btn is-active" type="button" data-nav="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        Play
+      </button>
+      <button class="nav-btn" type="button" data-nav="rankings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+          <path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+        </svg>
+        Rankings
+      </button>
+      <button class="nav-btn" type="button" data-nav="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        About
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+(() => {
+'use strict';
+// === js/utils.js ===
+/**
+ * TAP RUSH ARCADE — Shared utilities
+ */
+function getTodayKey(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+function formatShortDate(date = new Date()) {
+  try {
+    return date.toLocaleDateString(undefined, {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    });
+  } catch {
+    return getTodayKey(date);
+  }
+}
+
+/**
+ * Deterministic string hash (FNV-1a 32-bit)
+ */
+function hashString(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
+/**
+ * Deterministic Mulberry32 PRNG returning [0, 1)
+ */
+function createRng(seed) {
+  let a = seed >>> 0;
+  return function rng() {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function shuffleWithRng(items, rng = Math.random) {
+  const arr = items.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function clamp(val, min, max) {
+  return Math.max(min, Math.min(max, val));
+}
+function formatNumber(n) {
+  return Number(n || 0).toLocaleString();
+}
+function triggerHaptic(enabled, pattern = 12) {
+  if (!enabled) return;
+  try {
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      navigator.vibrate(pattern);
+    }
+  } catch {
+    // Ignore unsupported or blocked haptics
+  }
+}
+
+/**
+ * Share score via Web Share API with clipboard fallback.
+ * Returns { ok: boolean, method: 'share' | 'clipboard' | 'none' }
+ */
+async function shareScoreText(title, text) {
+  const shareUrl =
+    typeof window !== 'undefined' && window.location && /^https?:/.test(window.location.protocol)
+      ? window.location.href
+      : undefined;
+
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try {
+      const payload = shareUrl ? { title, text, url: shareUrl } : { title, text };
+      await navigator.share(payload);
+      return { ok: true, method: 'share' };
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        return { ok: false, method: 'cancelled' };
+      }
+      // Fall through to clipboard fallback
+    }
+  }
+
+  const fullText = shareUrl ? `${text}\n${shareUrl}` : text;
+  if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(fullText);
+      return { ok: true, method: 'clipboard' };
+    } catch {
+      // Fall through to legacy textarea copy
+    }
+  }
+
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = fullText;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return { ok, method: ok ? 'clipboard' : 'none' };
+  } catch {
+    return { ok: false, method: 'none' };
+  }
+}
+function prefersReducedMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+
+// === js/storage.js ===
+/**
+ * TAP RUSH ARCADE — Local persistence (localStorage only, no backend/account)
+ */
+
+const STORAGE_KEY = 'tap_rush_arcade_v1';
+
+const DEFAULT_DATA = {
+  bestScores: {
+    colorDash: 0,
+    stackSnap: 0,
+    numberNinja: 0
+  },
+  dailyBest: {
+    // key: "YYYY-MM-DD:gameId" -> number
+  },
+  history: {
+    colorDash: [],
+    stackSnap: [],
+    numberNinja: []
+  },
+  stats: {
+    totalRuns: 0,
+    bestStreak: 0,
+    dailyCompleted: {} // "YYYY-MM-DD": true
+  },
+  settings: {
+    sound: true,
+    haptics: true
+  }
+};
+
+function clone(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
+
+function safeRead() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return clone(DEFAULT_DATA);
+    const parsed = JSON.parse(raw);
+    return {
+      bestScores: { ...DEFAULT_DATA.bestScores, ...(parsed.bestScores || {}) },
+      dailyBest: { ...(parsed.dailyBest || {}) },
+      history: {
+        colorDash: Array.isArray(parsed.history?.colorDash) ? parsed.history.colorDash : [],
+        stackSnap: Array.isArray(parsed.history?.stackSnap) ? parsed.history.stackSnap : [],
+        numberNinja: Array.isArray(parsed.history?.numberNinja) ? parsed.history.numberNinja : []
+      },
+      stats: {
+        totalRuns: Number(parsed.stats?.totalRuns || 0),
+        bestStreak: Number(parsed.stats?.bestStreak || 0),
+        dailyCompleted: { ...(parsed.stats?.dailyCompleted || {}) }
+      },
+      settings: {
+        sound: parsed.settings?.sound !== false,
+        haptics: parsed.settings?.haptics !== false
+      }
+    };
+  } catch {
+    return clone(DEFAULT_DATA);
+  }
+}
+
+function safeWrite(data) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch {
+    // Storage full or disabled (private browsing)
+  }
+}
+const storage = {
+  getData() {
+    return safeRead();
+  },
+
+  getBest(gameId) {
+    const data = safeRead();
+    return Number(data.bestScores[gameId] || 0);
+  },
+
+  getDailyBest(dateKey, gameId) {
+    const data = safeRead();
+    return Number(data.dailyBest[`${dateKey}:${gameId}`] || 0);
+  },
+
+  getSettings() {
+    return safeRead().settings;
+  },
+
+  updateSettings(partial) {
+    const data = safeRead();
+    data.settings = { ...data.settings, ...partial };
+    safeWrite(data);
+    return data.settings;
+  },
+
+  /**
+   * Saves a completed game run and returns whether it beat the personal best.
+   */
+  recordRun({ gameId, score, level, maxStreak, isDaily, dateKey }) {
+    const data = safeRead();
+    const safeScore = Math.max(0, Math.floor(Number(score) || 0));
+    const safeStreak = Math.max(0, Math.floor(Number(maxStreak) || 0));
+    const safeLevel = Math.max(1, Math.floor(Number(level) || 1));
+
+    const prevBest = Number(data.bestScores[gameId] || 0);
+    const isNewBest = safeScore > prevBest && safeScore > 0;
+    if (isNewBest) {
+      data.bestScores[gameId] = safeScore;
+    }
+
+    let isNewDailyBest = false;
+    if (isDaily && dateKey) {
+      const dk = `${dateKey}:${gameId}`;
+      const prevDaily = Number(data.dailyBest[dk] || 0);
+      if (safeScore > prevDaily && safeScore > 0) {
+        data.dailyBest[dk] = safeScore;
+        isNewDailyBest = true;
+      }
+      data.stats.dailyCompleted[dateKey] = true;
+    }
+
+    data.stats.totalRuns = (data.stats.totalRuns || 0) + 1;
+    if (safeStreak > (data.stats.bestStreak || 0)) {
+      data.stats.bestStreak = safeStreak;
+    }
+
+    if (safeScore > 0) {
+      const list = Array.isArray(data.history[gameId]) ? data.history[gameId] : [];
+      list.push({
+        score: safeScore,
+        level: safeLevel,
+        streak: safeStreak,
+        isDaily: Boolean(isDaily),
+        date: new Date().toISOString()
+      });
+      list.sort((a, b) => b.score - a.score);
+      data.history[gameId] = list.slice(0, 8);
+    }
+
+    safeWrite(data);
+
+    return {
+      isNewBest,
+      isNewDailyBest,
+      best: Math.max(prevBest, safeScore)
+    };
+  },
+
+  resetAllScores() {
+    const data = safeRead();
+    data.bestScores = clone(DEFAULT_DATA.bestScores);
+    data.dailyBest = {};
+    data.history = clone(DEFAULT_DATA.history);
+    data.stats = clone(DEFAULT_DATA.stats);
+    safeWrite(data);
+    return data;
+  }
+};
+
+
+// === js/audio.js ===
+/**
+ * TAP RUSH ARCADE — Zero-dependency Web Audio API sound effects
+ */
+
+class ArcadeAudio {
+  constructor() {
+    this.ctx = null;
+    this.enabled = true;
+  }
+
+  setEnabled(flag) {
+    this.enabled = Boolean(flag);
+  }
+
+  unlock() {
+    if (!this.enabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!this.ctx) {
+        this.ctx = new AudioCtx();
+      }
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+    } catch {
+      // Ignore audio failures
+    }
+  }
+
+  _tone({ freq = 440, endFreq = null, duration = 0.08, type = 'triangle', gain = 0.14, delay = 0 }) {
+    if (!this.enabled) return;
+    try {
+      if (!this.ctx) this.unlock();
+      if (!this.ctx || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime + delay;
+      const osc = this.ctx.createOscillator();
+      const vol = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (endFreq !== null) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+      }
+      vol.gain.setValueAtTime(0.0001, now);
+      vol.gain.linearRampToValueAtTime(gain, now + 0.01);
+      vol.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(vol);
+      vol.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    } catch {
+      // Ignore transient audio scheduling issues
+    }
+  }
+
+  tap(streak = 0) {
+    const semitones = Math.min(streak, 12);
+    const freq = 330 * Math.pow(2, semitones / 12);
+    this._tone({ freq, endFreq: freq * 1.18, duration: 0.085, type: 'triangle', gain: 0.14 });
+  }
+
+  perfect(streak = 1) {
+    const semitones = Math.min(streak, 10);
+    const base = 440 * Math.pow(2, semitones / 12);
+    this._tone({ freq: base, duration: 0.09, type: 'sine', gain: 0.14, delay: 0 });
+    this._tone({ freq: base * 1.25, duration: 0.11, type: 'triangle', gain: 0.14, delay: 0.045 });
+    this._tone({ freq: base * 1.5, duration: 0.16, type: 'sine', gain: 0.12, delay: 0.09 });
+  }
+
+  snap() {
+    this._tone({ freq: 240, endFreq: 130, duration: 0.075, type: 'triangle', gain: 0.16 });
+  }
+
+  wrong() {
+    this._tone({ freq: 190, endFreq: 115, duration: 0.18, type: 'sawtooth', gain: 0.11 });
+  }
+
+  levelUp() {
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((f, i) => {
+      this._tone({ freq: f, duration: 0.12, type: 'triangle', gain: 0.12, delay: i * 0.055 });
+    });
+  }
+
+  gameOver() {
+    this._tone({ freq: 340, endFreq: 220, duration: 0.18, type: 'triangle', gain: 0.12, delay: 0 });
+    this._tone({ freq: 220, endFreq: 110, duration: 0.34, type: 'sawtooth', gain: 0.09, delay: 0.14 });
+  }
+
+  uiClick() {
+    this._tone({ freq: 520, endFreq: 660, duration: 0.045, type: 'sine', gain: 0.08 });
+  }
+}
+const audio = new ArcadeAudio();
+
+
+// === js/daily.js ===
+/**
+ * TAP RUSH ARCADE — Date-seeded Daily Challenge & Local/Demo Leaderboard
+ */
+const GAME_META = {
+  colorDash: {
+    id: 'colorDash',
+    title: 'Color Dash',
+    short: 'Color Dash',
+    color: 'coral',
+    tagline: 'Match the swatch before time runs out',
+    howTo: 'Tap the matching color pad (or press 1–4) before the bar empties. Higher levels add decoy words—match the swatch color!',
+    unit: 'pts'
+  },
+  stackSnap: {
+    id: 'stackSnap',
+    title: 'Stack Snap',
+    short: 'Stack Snap',
+    color: 'sky',
+    tagline: 'Drop blocks to build the tallest tower',
+    howTo: 'Tap anywhere (or press Space) to drop the sliding block. Align edges perfectly to build golden streaks and climb faster.',
+    unit: 'pts'
+  },
+  numberNinja: {
+    id: 'numberNinja',
+    title: 'Number Ninja',
+    short: 'Number Ninja',
+    color: 'mint',
+    tagline: 'Tap numbers in ascending order fast',
+    howTo: 'Hit 1, 2, 3… in order before the countdown reaches zero. Wrong taps cost 1.5s, and fast chains multiply your score.',
+    unit: 'pts'
+  }
+};
+const GAME_ORDER = ['colorDash', 'stackSnap', 'numberNinja'];
+
+/**
+ * Returns today's date-seeded Daily Challenge definition.
+ */
+function getDailyChallenge(date = new Date()) {
+  const dateKey = getTodayKey(date);
+  const seed = hashString(`tap-rush-daily:${dateKey}`);
+  const rng = createRng(seed);
+  const idx = Math.floor(rng() * GAME_ORDER.length);
+  const gameId = GAME_ORDER[idx];
+  const meta = GAME_META[gameId];
+
+  const twists = {
+    colorDash: 'Same color sequence for everyone today — Stroop twists start early!',
+    stackSnap: 'Fixed speed & block rhythm seeded by today’s date.',
+    numberNinja: 'Identical board layouts for every player today.'
+  };
+
+  return {
+    dateKey,
+    displayDate: formatShortDate(date),
+    seed,
+    gameId,
+    meta,
+    twist: twists[gameId]
+  };
+}
+
+/**
+ * Transparent local/demo benchmark rivals.
+ * Clearly labeled as DEMO in the UI — never represented as live global rankings.
+ */
+const DEMO_RIVALS = {
+  colorDash: [
+    { name: 'PixelFox (Demo)', score: 920, level: 9, tag: 'Demo benchmark' },
+    { name: 'TurboPip (Demo)', score: 680, level: 7, tag: 'Demo benchmark' },
+    { name: 'AmberKey (Demo)', score: 440, level: 5, tag: 'Demo benchmark' },
+    { name: 'MintByte (Demo)', score: 250, level: 3, tag: 'Demo benchmark' }
+  ],
+  stackSnap: [
+    { name: 'TowerAce (Demo)', score: 760, level: 6, tag: 'Demo benchmark' },
+    { name: 'EdgeSnap (Demo)', score: 520, level: 5, tag: 'Demo benchmark' },
+    { name: 'DropKit (Demo)', score: 310, level: 3, tag: 'Demo benchmark' },
+    { name: 'PlumbBob (Demo)', score: 160, level: 2, tag: 'Demo benchmark' }
+  ],
+  numberNinja: [
+    { name: 'SwiftOne (Demo)', score: 840, level: 4, tag: 'Demo benchmark' },
+    { name: 'SeqMaster (Demo)', score: 590, level: 3, tag: 'Demo benchmark' },
+    { name: 'QuickTap (Demo)', score: 360, level: 2, tag: 'Demo benchmark' },
+    { name: 'CountUp (Demo)', score: 180, level: 1, tag: 'Demo benchmark' }
+  ]
+};
+
+/**
+ * Builds the local leaderboard list combining the player's saved local runs
+ * with clearly marked demo benchmark targets.
+ */
+function buildLocalLeaderboard(gameId, storageData) {
+  const entries = [];
+  const personalRuns = storageData.history?.[gameId] || [];
+
+  personalRuns.forEach((run, i) => {
+    const dt = new Date(run.date);
+    const label = Number.isNaN(dt.getTime())
+      ? 'Saved locally'
+      : dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    entries.push({
+      name: i === 0 ? 'You (Best)' : 'You',
+      score: run.score,
+      level: run.level || 1,
+      tag: run.isDaily ? `Daily · ${label}` : `Local · ${label}`,
+      isYou: true
+    });
+  });
+
+  const demos = DEMO_RIVALS[gameId] || [];
+  demos.forEach((d) => {
+    entries.push({ ...d, isYou: false });
+  });
+
+  entries.sort((a, b) => b.score - a.score);
+  return entries.slice(0, 10);
+}
+
+
+// === js/games/colorDash.js ===
+/**
+ * TAP RUSH ARCADE — Game 1: Color Dash
+ * Tap the matching color pad (with accessible shapes) before the timer runs out.
+ * Speed climbs with level; higher levels add Stroop decoy labels.
+ */
+
+
+const PALETTE = [
+  {
+    id: 'coral',
+    name: 'CORAL',
+    bg: '#FF4D5E',
+    bevel: '#B82334',
+    fg: '#1C070A',
+    shape: '<circle cx="12" cy="12" r="8" fill="currentColor"/>'
+  },
+  {
+    id: 'amber',
+    name: 'AMBER',
+    bg: '#FFB703',
+    bevel: '#B37800',
+    fg: '#1C1400',
+    shape: '<polygon points="12,3 21,12 12,21 3,12" fill="currentColor"/>'
+  },
+  {
+    id: 'mint',
+    name: 'MINT',
+    bg: '#00D9A3',
+    bevel: '#008C68',
+    fg: '#032119',
+    shape: '<polygon points="12,3 21,19 3,19" fill="currentColor"/>'
+  },
+  {
+    id: 'sky',
+    name: 'SKY',
+    bg: '#2D9CFF',
+    bevel: '#1361AB',
+    fg: '#041629',
+    shape: '<rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor"/>'
+  }
+];
+function createColorDash(container, callbacks) {
+  const { onHud, onFeedback, onGameOver, getSettings, isDaily, seed } = callbacks;
+  const rng = isDaily && seed ? createRng(seed + 101) : Math.random;
+
+  const MAX_LIVES = 3;
+  let score = 0;
+  let level = 1;
+  let hits = 0;
+  let streak = 0;
+  let maxStreak = 0;
+  let lives = MAX_LIVES;
+  let paused = false;
+  let ended = false;
+  let destroyed = false;
+  let rafId = null;
+  let lastTs = 0;
+  let roundDuration = 3200;
+  let roundRemaining = 3200;
+  let target = PALETTE[0];
+  let displayWord = PALETTE[0].name;
+  let padOrder = PALETTE.slice();
+  let inputLocked = false;
+  let lockTimer = null;
+
+  // Build DOM
+  container.innerHTML = '';
+  container.className = 'game-stage';
+
+  const timerTrack = document.createElement('div');
+  timerTrack.className = 'timer-track';
+  timerTrack.setAttribute('role', 'progressbar');
+  timerTrack.setAttribute('aria-label', 'Round timer');
+  const timerFill = document.createElement('div');
+  timerFill.className = 'timer-fill';
+  timerTrack.appendChild(timerFill);
+
+  const livesWrap = document.createElement('div');
+  livesWrap.className = 'cd-lives';
+  livesWrap.setAttribute('aria-label', 'Lives remaining');
+  const lifeDots = [];
+  for (let i = 0; i < MAX_LIVES; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'life-dot';
+    livesWrap.appendChild(dot);
+    lifeDots.push(dot);
+  }
+
+  const promptWrap = document.createElement('div');
+  promptWrap.className = 'cd-prompt-wrap';
+
+  const hintEl = document.createElement('div');
+  hintEl.className = 'cd-hint';
+  hintEl.textContent = 'TAP THE MATCHING COLOR';
+
+  const swatchEl = document.createElement('div');
+  swatchEl.className = 'cd-swatch';
+  swatchEl.setAttribute('aria-live', 'polite');
+
+  const swatchShape = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  swatchShape.setAttribute('viewBox', '0 0 24 24');
+  swatchShape.setAttribute('class', 'cd-swatch-shape');
+  swatchShape.setAttribute('aria-hidden', 'true');
+
+  const wordEl = document.createElement('div');
+  wordEl.className = 'cd-word';
+
+  swatchEl.appendChild(swatchShape);
+  swatchEl.appendChild(wordEl);
+
+  const modeTag = document.createElement('div');
+  modeTag.className = 'cd-mode-tag';
+  modeTag.textContent = 'Match swatch color + shape';
+
+  promptWrap.appendChild(hintEl);
+  promptWrap.appendChild(swatchEl);
+  promptWrap.appendChild(modeTag);
+
+  const gridEl = document.createElement('div');
+  gridEl.className = 'cd-grid';
+
+  container.appendChild(timerTrack);
+  container.appendChild(livesWrap);
+  container.appendChild(promptWrap);
+  container.appendChild(gridEl);
+
+  function renderLives() {
+    livesWrap.setAttribute('aria-label', `${lives} of ${MAX_LIVES} lives remaining`);
+    lifeDots.forEach((dot, i) => {
+      dot.classList.toggle('is-lost', i >= lives);
+    });
+  }
+
+  function renderPads() {
+    gridEl.innerHTML = '';
+    padOrder.forEach((c, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cd-pad';
+      btn.dataset.color = c.id;
+      btn.style.background = c.bg;
+      btn.style.color = c.fg;
+      btn.style.setProperty('--pad-bevel', c.bevel);
+      btn.setAttribute('aria-label', `${c.name} (key ${idx + 1})`);
+      btn.innerHTML = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">${c.shape}</svg>
+        <span>${c.name}</span>
+      `;
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        handlePick(c.id);
+      });
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handlePick(c.id);
+        }
+      });
+      gridEl.appendChild(btn);
+    });
+  }
+
+  function emitHud() {
+    onHud({ score, level, streak, lives });
+  }
+
+  function calcRoundDuration(lvl) {
+    // 3200ms at L1, down to 1050ms at high levels
+    return clamp(3200 - (lvl - 1) * 235, 1050, 3200);
+  }
+
+  function nextRound(avoidSame = true) {
+    let candidates = PALETTE;
+    if (avoidSame && hits > 0) {
+      candidates = PALETTE.filter((c) => c.id !== target.id);
+    }
+    target = candidates[Math.floor(rng() * candidates.length)];
+
+    // Stroop decoy word starts at level 2 (or immediately on daily mode)
+    const stroopChance = isDaily ? clamp(0.45 + (level - 1) * 0.1, 0.45, 0.85) : level >= 2 ? clamp(0.28 + (level - 2) * 0.12, 0.28, 0.82) : 0;
+    const isDecoy = rng() < stroopChance;
+    if (isDecoy) {
+      const others = PALETTE.filter((c) => c.id !== target.id);
+      displayWord = others[Math.floor(rng() * others.length)].name;
+      modeTag.textContent = 'DECOY WORD · MATCH COLOR!';
+      modeTag.style.background = 'rgba(255, 77, 94, 0.22)';
+      modeTag.style.color = '#FF8A95';
+    } else {
+      displayWord = target.name;
+      modeTag.textContent = 'Match swatch color + shape';
+      modeTag.style.background = 'rgba(255, 183, 3, 0.16)';
+      modeTag.style.color = '#FFB703';
+    }
+
+    // Shuffle pad positions starting at level 3
+    if (level >= 3 && hits % 2 === 0) {
+      padOrder = shuffleWithRng(PALETTE, rng);
+      renderPads();
+    }
+
+    roundDuration = calcRoundDuration(level);
+    roundRemaining = roundDuration;
+
+    swatchEl.style.background = target.bg;
+    swatchEl.style.color = target.fg;
+    swatchShape.innerHTML = target.shape;
+    wordEl.textContent = displayWord;
+
+    swatchEl.classList.remove('is-pop');
+    // Force reflow to replay pop animation
+    void swatchEl.offsetWidth;
+    swatchEl.classList.add('is-pop');
+
+    updateTimerBar();
+  }
+
+  function updateTimerBar() {
+    const ratio = clamp(roundRemaining / roundDuration, 0, 1);
+    timerFill.style.transform = `scaleX(${ratio})`;
+    timerFill.classList.toggle('is-warn', ratio <= 0.5 && ratio > 0.25);
+    timerFill.classList.toggle('is-danger', ratio <= 0.25);
+    timerTrack.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+  }
+
+  function handleMiss(reason) {
+    if (ended || paused || inputLocked) return;
+    streak = 0;
+    lives -= 1;
+    renderLives();
+    audio.wrong();
+    triggerHaptic(getSettings().haptics, [28, 30, 28]);
+    onFeedback({ text: reason, color: '#FF4D5E', flash: 'bad', shake: true });
+    emitHud();
+
+    if (lives <= 0) {
+      finishGame();
+      return;
+    }
+
+    inputLocked = true;
+    clearTimeout(lockTimer);
+    lockTimer = setTimeout(() => {
+      inputLocked = false;
+      if (!ended && !destroyed) nextRound(true);
+    }, 240);
+  }
+
+  function handlePick(colorId) {
+    if (ended || paused || inputLocked) return;
+    if (colorId === target.id) {
+      hits += 1;
+      streak += 1;
+      if (streak > maxStreak) maxStreak = streak;
+
+      const speedBonus = Math.round((roundRemaining / roundDuration) * 8);
+      const streakBonus = Math.min(streak, 10) * 2;
+      const gained = 10 + speedBonus + streakBonus + (level - 1) * 2;
+      score += gained;
+
+      const newLevel = Math.floor(hits / 6) + 1;
+      if (newLevel > level) {
+        level = newLevel;
+        audio.levelUp();
+        triggerHaptic(getSettings().haptics, [18, 25, 25]);
+        onFeedback({ text: `LEVEL ${level}!`, color: '#FFB703', flash: 'good' });
+      } else {
+        audio.tap(streak);
+        triggerHaptic(getSettings().haptics, 10);
+        const label = streak >= 3 ? `+${gained} · ${streak}x` : `+${gained}`;
+        onFeedback({ text: label, color: '#00D9A3', flash: 'good' });
+      }
+
+      emitHud();
+      nextRound(true);
+    } else {
+      handleMiss('MISS!');
+    }
+  }
+
+  function finishGame() {
+    if (ended) return;
+    ended = true;
+    cancelAnimationFrame(rafId);
+    clearTimeout(lockTimer);
+    audio.gameOver();
+    onGameOver({
+      score,
+      level,
+      maxStreak,
+      extraLabel: 'Hits',
+      extraValue: hits
+    });
+  }
+
+  function tick(ts) {
+    if (destroyed || ended) return;
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(ts - lastTs, 80);
+    lastTs = ts;
+
+    if (!paused && !inputLocked) {
+      roundRemaining -= dt;
+      updateTimerBar();
+      if (roundRemaining <= 0) {
+        roundRemaining = 0;
+        updateTimerBar();
+        handleMiss('TIME!');
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  return {
+    start() {
+      score = 0;
+      level = 1;
+      hits = 0;
+      streak = 0;
+      maxStreak = 0;
+      lives = MAX_LIVES;
+      paused = false;
+      ended = false;
+      inputLocked = false;
+      lastTs = 0;
+      padOrder = PALETTE.slice();
+      renderLives();
+      renderPads();
+      emitHud();
+      nextRound(false);
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(tick);
+    },
+    pause() {
+      paused = true;
+    },
+    resume() {
+      paused = false;
+      lastTs = 0;
+    },
+    handleKey(e) {
+      if (paused || ended) return;
+      const map = { '1': 0, '2': 1, '3': 2, '4': 3 };
+      if (Object.prototype.hasOwnProperty.call(map, e.key)) {
+        const chosen = padOrder[map[e.key]];
+        if (chosen) {
+          e.preventDefault();
+          handlePick(chosen.id);
+        }
+      }
+    },
+    destroy() {
+      destroyed = true;
+      cancelAnimationFrame(rafId);
+      clearTimeout(lockTimer);
+    }
+  };
+}
+
+
+// === js/games/stackSnap.js ===
+/**
+ * TAP RUSH ARCADE — Game 2: Stack Snap
+ * One-touch 60fps canvas tower builder with clean slicing debris,
+ * golden perfect-alignment streaks, and escalating speed.
+ */
+
+
+const BLOCK_COLORS = [
+  { top: '#2D9CFF', side: '#1361AB', hi: '#68B9FF' },
+  { top: '#00D9A3', side: '#008C68', hi: '#4CF2C8' },
+  { top: '#FFB703', side: '#B37800', hi: '#FFD154' },
+  { top: '#FF4D5E', side: '#B82334', hi: '#FF7D89' },
+  { top: '#FF8533', side: '#B8500D', hi: '#FFA86B' },
+  { top: '#3AD1E8', side: '#18889A', hi: '#78E5F5' }
+];
+function createStackSnap(container, callbacks) {
+  const { onHud, onFeedback, onGameOver, getSettings, isDaily, seed } = callbacks;
+  const rng = isDaily && seed ? createRng(seed + 202) : Math.random;
+  const reducedMotion = prefersReducedMotion();
+
+  container.innerHTML = '';
+  container.className = 'game-stage ss-stage';
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'ss-canvas';
+  canvas.setAttribute('role', 'button');
+  canvas.setAttribute('tabindex', '0');
+  canvas.setAttribute('aria-label', 'Stack Snap game board. Tap or press Space to drop block.');
+  const ctx = canvas.getContext('2d');
+
+  const hint = document.createElement('div');
+  hint.className = 'ss-overlay-hint';
+  hint.textContent = 'TAP OR SPACE TO DROP';
+
+  container.appendChild(canvas);
+  container.appendChild(hint);
+
+  let width = 360;
+  let height = 440;
+  let dpr = 1;
+
+  const BLOCK_H = 30;
+  const BASE_Y_OFFSET = 58;
+
+  let stack = [];
+  let debris = [];
+  let particles = [];
+  let ripples = [];
+  let mover = null;
+  let score = 0;
+  let level = 1;
+  let floors = 0;
+  let streak = 0;
+  let maxStreak = 0;
+  let cameraY = 0;
+  let targetCameraY = 0;
+  let paused = false;
+  let ended = false;
+  let destroyed = false;
+  let rafId = null;
+  let lastTs = 0;
+
+  function resize() {
+    const rect = container.getBoundingClientRect();
+    width = Math.max(260, Math.floor(rect.width));
+    height = Math.max(320, Math.floor(rect.height));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function colorForIndex(i) {
+    return BLOCK_COLORS[i % BLOCK_COLORS.length];
+  }
+
+  function baseY() {
+    return height - BASE_Y_OFFSET;
+  }
+
+  function emitHud() {
+    onHud({ score, level, streak });
+  }
+
+  function spawnMover() {
+    const topBlock = stack[stack.length - 1];
+    const fromLeft = floors % 2 === 0 ? true : rng() < 0.5;
+    const speedBase = 165;
+    const speedPerFloor = isDaily ? 13 : 11.5;
+    const speed = clamp(speedBase + floors * speedPerFloor, 165, 430);
+    const margin = Math.max(34, width * 0.14);
+
+    mover = {
+      x: fromLeft ? -topBlock.w * 0.35 : width - topBlock.w * 0.65,
+      y: topBlock.y - BLOCK_H,
+      w: topBlock.w,
+      h: BLOCK_H,
+      dir: fromLeft ? 1 : -1,
+      speed,
+      minX: -Math.min(topBlock.w * 0.45, margin),
+      maxX: width - topBlock.w + Math.min(topBlock.w * 0.45, margin),
+      color: colorForIndex(stack.length)
+    };
+  }
+
+  function spawnBurst(x, y, w, color) {
+    if (reducedMotion) return;
+    ripples.push({ x, y, w, alpha: 0.9, pad: 0 });
+    const count = 14;
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: x + rng() * w,
+        y,
+        vx: (rng() - 0.5) * 210,
+        vy: -50 - rng() * 140,
+        size: 3 + rng() * 4,
+        color: i % 2 === 0 ? '#FFB703' : color,
+        life: 0.55 + rng() * 0.25,
+        maxLife: 0.8
+      });
+    }
+  }
+
+  function dropBlock() {
+    if (ended || paused || !mover) return;
+    if (floors === 0) {
+      hint.style.display = 'none';
+    }
+
+    const prev = stack[stack.length - 1];
+    const dx = mover.x - prev.x;
+    const absDx = Math.abs(dx);
+    const perfectTol = clamp(8.5 - level * 0.55, 4.5, 8.5);
+
+    if (absDx <= perfectTol) {
+      // PERFECT snap!
+      streak += 1;
+      if (streak > maxStreak) maxStreak = streak;
+      floors += 1;
+
+      let newW = prev.w;
+      let newX = prev.x;
+      // Reward 3+ consecutive perfects with a tiny width recovery (capped)
+      const maxW = Math.min(200, width * 0.56);
+      if (streak >= 3 && newW < maxW) {
+        const grow = Math.min(10, maxW - newW);
+        newW += grow;
+        newX -= grow / 2;
+      }
+
+      const placed = { x: newX, y: mover.y, w: newW, h: BLOCK_H, color: mover.color, perfect: true };
+      stack.push(placed);
+      spawnBurst(placed.x, placed.y + placed.h, placed.w, placed.color.hi);
+
+      const bonus = 15 + Math.min(streak, 10) * 5;
+      score += bonus;
+      const newLevel = Math.floor(floors / 5) + 1;
+      if (newLevel > level) {
+        level = newLevel;
+        audio.levelUp();
+        triggerHaptic(getSettings().haptics, [18, 25, 25]);
+        onFeedback({ text: `LEVEL ${level}!`, color: '#FFB703', flash: 'good' });
+      } else {
+        audio.perfect(streak);
+        triggerHaptic(getSettings().haptics, [14, 18, 14]);
+        onFeedback({ text: `PERFECT! x${streak}`, color: '#FFB703', flash: 'good' });
+      }
+    } else {
+      const overlap = prev.w - absDx;
+      if (overlap <= 0) {
+        // Complete miss — drop entire block
+        debris.push({
+          x: mover.x,
+          y: mover.y,
+          w: mover.w,
+          h: mover.h,
+          vx: dx > 0 ? 75 : -75,
+          vy: 20,
+          rot: 0,
+          vrot: dx > 0 ? 2.8 : -2.8,
+          color: mover.color
+        });
+        mover = null;
+        audio.gameOver();
+        triggerHaptic(getSettings().haptics, [45, 30, 45]);
+        onFeedback({ text: 'MISSED!', color: '#FF4D5E', flash: 'bad', shake: true });
+        finishGame();
+        return;
+      }
+
+      // Partial slice
+      streak = 0;
+      floors += 1;
+      const placedX = Math.max(mover.x, prev.x);
+      const placed = { x: placedX, y: mover.y, w: overlap, h: BLOCK_H, color: mover.color, perfect: false };
+      stack.push(placed);
+
+      // Overhang falling debris
+      const sliceX = dx > 0 ? prev.x + prev.w : mover.x;
+      debris.push({
+        x: sliceX,
+        y: mover.y,
+        w: absDx,
+        h: BLOCK_H,
+        vx: dx > 0 ? 60 : -60,
+        vy: -30,
+        rot: 0,
+        vrot: dx > 0 ? 3.2 : -3.2,
+        color: mover.color
+      });
+
+      const gain = Math.max(6, Math.round((overlap / prev.w) * 12));
+      score += gain;
+
+      const newLevel = Math.floor(floors / 5) + 1;
+      if (newLevel > level) {
+        level = newLevel;
+        audio.levelUp();
+        onFeedback({ text: `LEVEL ${level}!`, color: '#FFB703', flash: 'good' });
+      } else {
+        audio.snap();
+        triggerHaptic(getSettings().haptics, 12);
+        onFeedback({ text: `+${gain}`, color: '#00D9A3' });
+      }
+    }
+
+    // Update camera smoothly so top of tower stays around 55% of viewport
+    const desiredTopY = baseY() - height * 0.44;
+    const currentTopY = stack[stack.length - 1].y;
+    targetCameraY = Math.max(0, desiredTopY - currentTopY);
+
+    emitHud();
+    spawnMover();
+  }
+
+  function finishGame() {
+    if (ended) return;
+    ended = true;
+    setTimeout(() => {
+      if (destroyed) return;
+      cancelAnimationFrame(rafId);
+      onGameOver({
+        score,
+        level,
+        maxStreak,
+        extraLabel: 'Floors',
+        extraValue: floors
+      });
+    }, 420);
+  }
+
+  function drawBlock(b, camY) {
+    const y = b.y + camY;
+    if (y > height + 60 || y + b.h < -60) return;
+
+    const r = 6;
+    // Bevel side
+    ctx.fillStyle = b.color.side;
+    roundRect(ctx, b.x, y + 4, b.w, b.h - 2, r);
+    ctx.fill();
+
+    // Main face
+    ctx.fillStyle = b.color.top;
+    roundRect(ctx, b.x, y, b.w, b.h - 5, r);
+    ctx.fill();
+
+    // Glossy top lip
+    ctx.fillStyle = b.color.hi;
+    roundRect(ctx, b.x + 2, y + 2, Math.max(0, b.w - 4), 5, 3);
+    ctx.fill();
+
+    if (b.perfect) {
+      ctx.strokeStyle = 'rgba(255, 224, 102, 0.7)';
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, b.x + 1, y + 1, Math.max(0, b.w - 2), b.h - 7, r - 1);
+      ctx.stroke();
+    }
+  }
+
+  function roundRect(c, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + rr, y);
+    c.lineTo(x + w - rr, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + rr);
+    c.lineTo(x + w, y + h - rr);
+    c.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    c.lineTo(x + rr, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - rr);
+    c.lineTo(x, y + rr);
+    c.quadraticCurveTo(x, y, x + rr, y);
+    c.closePath();
+  }
+
+  function render() {
+    // Rich sky gradient that shifts subtly as you climb higher
+    const altitude = clamp(floors / 35, 0, 1);
+    const grad = ctx.createLinearGradient(0, 0, 0, height);
+    grad.addColorStop(0, altitude > 0.5 ? '#10243E' : '#0B1020');
+    grad.addColorStop(1, altitude > 0.5 ? '#0B1222' : '#141B30');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+
+    // Subtle elevation ruler markers on edges
+    ctx.fillStyle = 'rgba(255, 253, 247, 0.14)';
+    ctx.font = '700 11px JetBrains Mono, monospace';
+    ctx.textAlign = 'left';
+    const stepFloors = 5;
+    const minFloor = Math.max(stepFloors, Math.floor((cameraY / BLOCK_H) / stepFloors) * stepFloors);
+    for (let f = minFloor; f <= floors + 10; f += stepFloors) {
+      const markerY = baseY() - f * BLOCK_H + cameraY;
+      if (markerY < 18 || markerY > height - 18) continue;
+      ctx.fillRect(10, markerY, 10, 1.5);
+      ctx.fillText(`${f}`, 24, markerY + 4);
+    }
+
+    // Subtle floor glow line
+    const floorLineY = baseY() + BLOCK_H + cameraY;
+    if (floorLineY < height + 20) {
+      ctx.fillStyle = 'rgba(255, 253, 247, 0.06)';
+      ctx.fillRect(0, floorLineY, width, height - floorLineY + 20);
+    }
+
+    // Stack blocks
+    for (let i = 0; i < stack.length; i++) {
+      drawBlock(stack[i], cameraY);
+    }
+
+    // Expanding perfect ripples
+    for (let i = 0; i < ripples.length; i++) {
+      const rp = ripples[i];
+      ctx.strokeStyle = `rgba(255, 183, 3, ${rp.alpha})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.rect(rp.x - rp.pad, rp.y + cameraY - rp.pad * 0.45, rp.w + rp.pad * 2, rp.pad * 0.9);
+      ctx.stroke();
+    }
+
+    // Active mover block
+    if (mover) {
+      drawBlock(mover, cameraY);
+    }
+
+    // Falling debris
+    for (let i = 0; i < debris.length; i++) {
+      const d = debris[i];
+      ctx.save();
+      ctx.translate(d.x + d.w / 2, d.y + cameraY + d.h / 2);
+      ctx.rotate(d.rot);
+      ctx.fillStyle = d.color.top;
+      roundRect(ctx, -d.w / 2, -d.h / 2, d.w, d.h - 4, 4);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Particles
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const a = clamp(p.life / p.maxLife, 0, 1);
+      ctx.globalAlpha = a;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x - p.size / 2, p.y + cameraY - p.size / 2, p.size, p.size);
+    }
+    ctx.globalAlpha = 1;
+
+    // Big subtle floor counter watermark
+    ctx.fillStyle = 'rgba(255, 253, 247, 0.14)';
+    ctx.font = '900 44px Bricolage Grotesque, system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(String(floors), width / 2, 54);
+  }
+
+  function update(dt) {
+    // Camera easing
+    cameraY += (targetCameraY - cameraY) * Math.min(1, dt * 7);
+
+    if (mover && !ended) {
+      mover.x += mover.dir * mover.speed * dt;
+      if (mover.x >= mover.maxX) {
+        mover.x = mover.maxX;
+        mover.dir = -1;
+      } else if (mover.x <= mover.minX) {
+        mover.x = mover.minX;
+        mover.dir = 1;
+      }
+    }
+
+    for (let i = debris.length - 1; i >= 0; i--) {
+      const d = debris[i];
+      d.vy += 900 * dt;
+      d.x += d.vx * dt;
+      d.y += d.vy * dt;
+      d.rot += d.vrot * dt;
+      if (d.y + cameraY > height + 120) {
+        debris.splice(i, 1);
+      }
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.vy += 420 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.pad += 130 * dt;
+      rp.alpha -= 2.4 * dt;
+      if (rp.alpha <= 0) ripples.splice(i, 1);
+    }
+  }
+
+  function tick(ts) {
+    if (destroyed) return;
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+
+    if (!paused) {
+      update(dt);
+    }
+    render();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function onPointerDown(e) {
+    e.preventDefault();
+    dropBlock();
+  }
+
+  canvas.addEventListener('pointerdown', onPointerDown);
+  window.addEventListener('resize', resize);
+
+  return {
+    start() {
+      resize();
+      score = 0;
+      level = 1;
+      floors = 0;
+      streak = 0;
+      maxStreak = 0;
+      cameraY = 0;
+      targetCameraY = 0;
+      debris = [];
+      particles = [];
+      ripples = [];
+      paused = false;
+      ended = false;
+      lastTs = 0;
+      hint.style.display = 'block';
+
+      const baseW = Math.min(188, width * 0.52);
+      stack = [
+        {
+          x: (width - baseW) / 2,
+          y: baseY(),
+          w: baseW,
+          h: BLOCK_H,
+          color: { top: '#2D3A5B', side: '#141B2D', hi: '#4A5E8C' },
+          perfect: false
+        }
+      ];
+
+      emitHud();
+      spawnMover();
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(tick);
+    },
+    pause() {
+      paused = true;
+    },
+    resume() {
+      paused = false;
+      lastTs = 0;
+    },
+    handleKey(e) {
+      if (paused || ended) return;
+      if (e.code === 'Space' || e.key === 'Enter') {
+        e.preventDefault();
+        dropBlock();
+      }
+    },
+    destroy() {
+      destroyed = true;
+      cancelAnimationFrame(rafId);
+      canvas.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('resize', resize);
+    }
+  };
+}
+
+
+// === js/games/numberNinja.js ===
+/**
+ * TAP RUSH ARCADE — Game 3: Number Ninja
+ * Tap numbered tiles in ascending order before the countdown reaches zero.
+ * Grid expands with level; wrong taps penalize time.
+ */
+
+
+function boardConfigForLevel(level) {
+  if (level === 1) return { cols: 3, rows: 3, time: 20 };
+  if (level === 2) return { cols: 4, rows: 3, time: 23 };
+  if (level === 3) return { cols: 4, rows: 4, time: 26 };
+  const time = clamp(26 - (level - 3) * 2.2, 14, 26);
+  return { cols: 4, rows: 4, time };
+}
+function createNumberNinja(container, callbacks) {
+  const { onHud, onFeedback, onGameOver, getSettings, isDaily, seed } = callbacks;
+  const rng = isDaily && seed ? createRng(seed + 303) : Math.random;
+
+  let score = 0;
+  let level = 1;
+  let nextNum = 1;
+  let boardMax = 9;
+  let totalCleared = 0;
+  let streak = 0;
+  let maxStreak = 0;
+  let timeTotal = 20;
+  let timeLeft = 20;
+  let paused = false;
+  let ended = false;
+  let destroyed = false;
+  let rafId = null;
+  let lastTs = 0;
+  let boardTransition = false;
+
+  container.innerHTML = '';
+  container.className = 'game-stage';
+
+  const timerTrack = document.createElement('div');
+  timerTrack.className = 'timer-track';
+  timerTrack.setAttribute('role', 'progressbar');
+  timerTrack.setAttribute('aria-label', 'Countdown timer');
+  const timerFill = document.createElement('div');
+  timerFill.className = 'timer-fill';
+  timerTrack.appendChild(timerFill);
+
+  const head = document.createElement('div');
+  head.className = 'nn-head';
+
+  const targetBadge = document.createElement('div');
+  targetBadge.className = 'nn-target';
+  targetBadge.setAttribute('aria-live', 'polite');
+  targetBadge.innerHTML = '<span>NEXT</span> <strong id="nnNextVal">1</strong>';
+
+  const timeReadout = document.createElement('div');
+  timeReadout.className = 'nn-time-readout';
+  timeReadout.textContent = '20.0s';
+
+  head.appendChild(targetBadge);
+  head.appendChild(timeReadout);
+
+  const gridEl = document.createElement('div');
+  gridEl.className = 'nn-grid';
+
+  container.appendChild(timerTrack);
+  container.appendChild(head);
+  container.appendChild(gridEl);
+
+  const nextValEl = targetBadge.querySelector('#nnNextVal');
+
+  function emitHud() {
+    onHud({ score, level, streak });
+  }
+
+  function updateTimerUI() {
+    const ratio = clamp(timeLeft / timeTotal, 0, 1);
+    timerFill.style.transform = `scaleX(${ratio})`;
+    timerFill.classList.toggle('is-warn', ratio <= 0.45 && ratio > 0.22);
+    timerFill.classList.toggle('is-danger', ratio <= 0.22);
+    timeReadout.textContent = `${Math.max(0, timeLeft).toFixed(1)}s`;
+    timeReadout.style.color = ratio <= 0.22 ? '#FF4D5E' : ratio <= 0.45 ? '#FFB703' : '#FFFDF7';
+    timerTrack.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+  }
+
+  function buildBoard() {
+    const cfg = boardConfigForLevel(level);
+    boardMax = cfg.cols * cfg.rows;
+    nextNum = 1;
+    timeTotal = cfg.time;
+    timeLeft = cfg.time;
+    nextValEl.textContent = '1';
+
+    gridEl.style.gridTemplateColumns = `repeat(${cfg.cols}, minmax(0, 1fr))`;
+    gridEl.style.maxWidth = cfg.cols === 3 ? '300px' : '380px';
+    gridEl.style.width = '100%';
+    gridEl.style.margin = '0 auto';
+    gridEl.innerHTML = '';
+
+    const nums = [];
+    for (let i = 1; i <= boardMax; i++) nums.push(i);
+    const shuffled = shuffleWithRng(nums, rng);
+
+    shuffled.forEach((n) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nn-tile';
+      btn.textContent = String(n);
+      btn.dataset.num = String(n);
+      btn.setAttribute('aria-label', `Tile ${n}`);
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        handleTap(n, btn);
+      });
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleTap(n, btn);
+        }
+      });
+      gridEl.appendChild(btn);
+    });
+
+    updateTimerUI();
+  }
+
+  function handleTap(num, btn) {
+    if (ended || paused || boardTransition || btn.disabled) return;
+
+    if (num === nextNum) {
+      btn.disabled = true;
+      btn.classList.add('is-cleared');
+      btn.setAttribute('aria-label', `Tile ${num} cleared`);
+      totalCleared += 1;
+      streak += 1;
+      if (streak > maxStreak) maxStreak = streak;
+
+      const gain = 10 + Math.min(streak, 12) * 2 + (level - 1) * 3;
+      score += gain;
+      nextNum += 1;
+
+      if (nextNum > boardMax) {
+        // Board cleared!
+        const timeBonus = Math.round(timeLeft * 4);
+        const clearBonus = 40 + timeBonus;
+        score += clearBonus;
+        level += 1;
+        boardTransition = true;
+        audio.levelUp();
+        triggerHaptic(getSettings().haptics, [18, 22, 28]);
+        onFeedback({ text: `CLEAR! +${clearBonus}`, color: '#FFB703', flash: 'good' });
+        emitHud();
+
+        setTimeout(() => {
+          if (destroyed || ended) return;
+          boardTransition = false;
+          buildBoard();
+        }, 380);
+      } else {
+        nextValEl.textContent = String(nextNum);
+        audio.tap(streak);
+        triggerHaptic(getSettings().haptics, 9);
+        emitHud();
+      }
+    } else {
+      // Wrong tile penalty
+      streak = 0;
+      timeLeft = Math.max(0, timeLeft - 1.5);
+      btn.classList.remove('is-wrong');
+      void btn.offsetWidth;
+      btn.classList.add('is-wrong');
+      setTimeout(() => btn.classList.remove('is-wrong'), 240);
+
+      audio.wrong();
+      triggerHaptic(getSettings().haptics, [25, 20, 25]);
+      onFeedback({ text: '-1.5s', color: '#FF4D5E', flash: 'bad', shake: true });
+      emitHud();
+      updateTimerUI();
+
+      if (timeLeft <= 0) {
+        finishGame();
+      }
+    }
+  }
+
+  function finishGame() {
+    if (ended) return;
+    ended = true;
+    cancelAnimationFrame(rafId);
+    audio.gameOver();
+    onGameOver({
+      score,
+      level,
+      maxStreak,
+      extraLabel: 'Cleared',
+      extraValue: totalCleared
+    });
+  }
+
+  function tick(ts) {
+    if (destroyed || ended) return;
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.08);
+    lastTs = ts;
+
+    if (!paused && !boardTransition) {
+      timeLeft -= dt;
+      updateTimerUI();
+      if (timeLeft <= 0) {
+        timeLeft = 0;
+        updateTimerUI();
+        finishGame();
+        return;
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  return {
+    start() {
+      score = 0;
+      level = 1;
+      totalCleared = 0;
+      streak = 0;
+      maxStreak = 0;
+      paused = false;
+      ended = false;
+      boardTransition = false;
+      lastTs = 0;
+      emitHud();
+      buildBoard();
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(tick);
+    },
+    pause() {
+      paused = true;
+    },
+    resume() {
+      paused = false;
+      lastTs = 0;
+    },
+    handleKey() {
+      // Tiles are natively focusable buttons supporting Enter/Space
+    },
+    destroy() {
+      destroyed = true;
+      cancelAnimationFrame(rafId);
+    }
+  };
+}
+
+
+// === js/app.js ===
+/**
+ * TAP RUSH ARCADE — Main Application Controller
+ */
+
+
+
+
+
+
+
+const GAME_FACTORIES = {
+  colorDash: createColorDash,
+  stackSnap: createStackSnap,
+  numberNinja: createNumberNinja
+};
+
+const GAME_ICONS_SVG = {
+  colorDash: `<svg viewBox="0 0 32 32" fill="none"><circle cx="11" cy="11" r="5" fill="#FFFDF7"/><polygon points="21,6 26,11 21,16 16,11" fill="#1C070A" opacity="0.82"/><polygon points="11,16 16,25 6,25" fill="#1C070A" opacity="0.82"/><rect x="17" y="17" width="9" height="9" rx="2" fill="#FFFDF7"/></svg>`,
+  stackSnap: `<svg viewBox="0 0 32 32" fill="none"><rect x="4" y="21" width="24" height="6" rx="2" fill="#06182C"/><rect x="7" y="13" width="18" height="6" rx="2" fill="#FFFDF7"/><rect x="11" y="5" width="12" height="6" rx="2" fill="#06182C" opacity="0.85"/></svg>`,
+  numberNinja: `<svg viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="10.5" height="10.5" rx="3" fill="#062119"/><rect x="17.5" y="4" width="10.5" height="10.5" rx="3" fill="#FFFDF7"/><rect x="4" y="17.5" width="10.5" height="10.5" rx="3" fill="#FFFDF7"/><rect x="17.5" y="17.5" width="10.5" height="10.5" rx="3" fill="#062119" opacity="0.85"/><text x="9.2" y="12.2" text-anchor="middle" fill="#FFFDF7" font-family="JetBrains Mono, monospace" font-weight="800" font-size="8">1</text><text x="22.7" y="12.2" text-anchor="middle" fill="#062119" font-family="JetBrains Mono, monospace" font-weight="800" font-size="8">2</text><text x="9.2" y="25.7" text-anchor="middle" fill="#062119" font-family="JetBrains Mono, monospace" font-weight="800" font-size="8">3</text><text x="22.7" y="25.7" text-anchor="middle" fill="#FFFDF7" font-family="JetBrains Mono, monospace" font-weight="800" font-size="8">4</text></svg>`
+};
+
+// State
+let currentView = 'home';
+let activeGameId = null;
+let activeGameInstance = null;
+let activeIsDaily = false;
+let activeDailyInfo = getDailyChallenge();
+let activeLbTab = 'colorDash';
+let gameState = 'idle'; // idle | ready | playing | paused | gameover
+let lastResult = null;
+let deferredInstallPrompt = null;
+let resetArmed = false;
+let resetArmTimer = null;
+let toastTimer = null;
+
+// Elements
+const views = {
+  home: document.getElementById('viewHome'),
+  play: document.getElementById('viewPlay'),
+  rankings: document.getElementById('viewRankings'),
+  about: document.getElementById('viewAbout')
+};
+
+const brandHomeBtn = document.getElementById('brandHomeBtn');
+const soundToggleBtn = document.getElementById('soundToggleBtn');
+const soundIconOn = document.getElementById('soundIconOn');
+const soundIconOff = document.getElementById('soundIconOff');
+const backHomeBtn = document.getElementById('backHomeBtn');
+const bottomNav = document.getElementById('bottomNav');
+
+const installBanner = document.getElementById('installBanner');
+const installAppBtn = document.getElementById('installAppBtn');
+
+const dailyDateLabel = document.getElementById('dailyDateLabel');
+const dailyHeading = document.getElementById('dailyHeading');
+const dailyTwistText = document.getElementById('dailyTwistText');
+const dailyBestText = document.getElementById('dailyBestText');
+const playDailyBtn = document.getElementById('playDailyBtn');
+
+const hudScore = document.getElementById('hudScore');
+const hudBest = document.getElementById('hudBest');
+const hudLevel = document.getElementById('hudLevel');
+const streakBadge = document.getElementById('streakBadge');
+const dailyPill = document.getElementById('dailyPill');
+const pauseGameBtn = document.getElementById('pauseGameBtn');
+const restartGameBtn = document.getElementById('restartGameBtn');
+
+const gameArena = document.getElementById('gameArena');
+const gameStage = document.getElementById('gameStage');
+
+const overlayReady = document.getElementById('overlayReady');
+const readyIcon = document.getElementById('readyIcon');
+const readyDailyBadge = document.getElementById('readyDailyBadge');
+const readyTitle = document.getElementById('readyTitle');
+const readyDesc = document.getElementById('readyDesc');
+const startRunBtn = document.getElementById('startRunBtn');
+const readyHomeBtn = document.getElementById('readyHomeBtn');
+
+const overlayPause = document.getElementById('overlayPause');
+const resumeRunBtn = document.getElementById('resumeRunBtn');
+const pauseRestartBtn = document.getElementById('pauseRestartBtn');
+const pauseHomeBtn = document.getElementById('pauseHomeBtn');
+
+const overlayGameOver = document.getElementById('overlayGameOver');
+const newBestBadge = document.getElementById('newBestBadge');
+const gameOverSubtitle = document.getElementById('gameOverSubtitle');
+const resScore = document.getElementById('resScore');
+const resBest = document.getElementById('resBest');
+const resExtra = document.getElementById('resExtra');
+const resExtraLbl = document.getElementById('resExtraLbl');
+const replayRunBtn = document.getElementById('replayRunBtn');
+const shareScoreBtn = document.getElementById('shareScoreBtn');
+const overHomeBtn = document.getElementById('overHomeBtn');
+
+const leaderboardList = document.getElementById('leaderboardList');
+const prefSoundBtn = document.getElementById('prefSoundBtn');
+const prefHapticsBtn = document.getElementById('prefHapticsBtn');
+const resetScoresBtn = document.getElementById('resetScoresBtn');
+const toastEl = document.getElementById('toast');
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.classList.remove('is-visible');
+  }, 2400);
+}
+
+function syncSettingsUI() {
+  const s = storage.getSettings();
+  audio.setEnabled(s.sound);
+  soundToggleBtn.setAttribute('aria-pressed', String(s.sound));
+  soundToggleBtn.setAttribute('aria-label', s.sound ? 'Mute sound effects' : 'Unmute sound effects');
+  soundToggleBtn.classList.toggle('is-off', !s.sound);
+  soundIconOn.hidden = !s.sound;
+  soundIconOff.hidden = s.sound;
+
+  prefSoundBtn.setAttribute('aria-checked', String(s.sound));
+  prefHapticsBtn.setAttribute('aria-checked', String(s.haptics));
+}
+
+function refreshHome() {
+  activeDailyInfo = getDailyChallenge();
+  const data = storage.getData();
+
+  const bCD = Number(data.bestScores.colorDash || 0);
+  const bSS = Number(data.bestScores.stackSnap || 0);
+  const bNN = Number(data.bestScores.numberNinja || 0);
+
+  document.getElementById('bestColorDash').textContent = `BEST ${formatNumber(bCD)}`;
+  document.getElementById('bestStackSnap').textContent = `BEST ${formatNumber(bSS)}`;
+  document.getElementById('bestNumberNinja').textContent = `BEST ${formatNumber(bNN)}`;
+
+  document.getElementById('statTotalBest').textContent = formatNumber(bCD + bSS + bNN);
+  document.getElementById('statBestStreak').textContent = formatNumber(data.stats.bestStreak || 0);
+  document.getElementById('statTotalRuns').textContent = formatNumber(data.stats.totalRuns || 0);
+
+  dailyDateLabel.textContent = activeDailyInfo.displayDate;
+  dailyHeading.textContent = activeDailyInfo.meta.title;
+  dailyTwistText.textContent = activeDailyInfo.twist;
+  const dBest = storage.getDailyBest(activeDailyInfo.dateKey, activeDailyInfo.gameId);
+  dailyBestText.textContent = dBest > 0 ? `Today’s best: ${formatNumber(dBest)} pts` : 'Not played today yet — set a score!';
+}
+
+function renderLeaderboard() {
+  const data = storage.getData();
+  const rows = buildLocalLeaderboard(activeLbTab, data);
+
+  document.querySelectorAll('[data-lb-tab]').forEach((btn) => {
+    const active = btn.dataset.lbTab === activeLbTab;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
+  leaderboardList.innerHTML = '';
+  rows.forEach((row, index) => {
+    const el = document.createElement('div');
+    el.className = `lb-row${row.isYou ? ' is-you' : ''}${index < 3 ? ' is-top' : ''}`;
+    el.innerHTML = `
+      <div class="lb-rank">#${index + 1}</div>
+      <div>
+        <div class="lb-name">${escapeHtml(row.name)}</div>
+        <div class="lb-sub">Lv ${row.level} · ${escapeHtml(row.tag)}</div>
+      </div>
+      <div class="lb-score">${formatNumber(row.score)}</div>
+    `;
+    leaderboardList.appendChild(el);
+  });
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[ch]));
+}
+
+function showView(viewName) {
+  if (viewName !== 'play') {
+    teardownGame();
+  }
+  currentView = viewName;
+  Object.entries(views).forEach(([k, el]) => {
+    el.classList.toggle('is-active', k === viewName);
+  });
+
+  const isPlay = viewName === 'play';
+  backHomeBtn.hidden = !isPlay;
+  bottomNav.style.display = isPlay ? 'none' : 'grid';
+
+  document.querySelectorAll('[data-nav]').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.nav === viewName);
+  });
+
+  if (viewName === 'home') refreshHome();
+  if (viewName === 'rankings') renderLeaderboard();
+}
+
+function teardownGame() {
+  if (activeGameInstance) {
+    activeGameInstance.destroy();
+    activeGameInstance = null;
+  }
+  gameState = 'idle';
+  gameStage.innerHTML = '';
+  overlayReady.hidden = true;
+  overlayPause.hidden = true;
+  overlayGameOver.hidden = true;
+}
+
+function showFeedback({ text, color = '#00D9A3', flash = null, shake = false }) {
+  if (flash === 'good') {
+    gameArena.classList.remove('is-flash-bad', 'is-flash-good');
+    void gameArena.offsetWidth;
+    gameArena.classList.add('is-flash-good');
+    setTimeout(() => gameArena.classList.remove('is-flash-good'), 200);
+  } else if (flash === 'bad') {
+    gameArena.classList.remove('is-flash-bad', 'is-flash-good');
+    void gameArena.offsetWidth;
+    gameArena.classList.add('is-flash-bad');
+    setTimeout(() => gameArena.classList.remove('is-flash-bad'), 260);
+  }
+
+  if (shake) {
+    gameArena.classList.remove('is-shaking');
+    void gameArena.offsetWidth;
+    gameArena.classList.add('is-shaking');
+    setTimeout(() => gameArena.classList.remove('is-shaking'), 270);
+  }
+
+  if (text) {
+    const f = document.createElement('div');
+    f.className = 'float-feedback';
+    f.textContent = text;
+    f.style.color = color;
+    gameArena.appendChild(f);
+    setTimeout(() => f.remove(), 660);
+  }
+}
+
+function updateHud({ score, level, streak }) {
+  const best = Math.max(storage.getBest(activeGameId), score);
+  hudScore.textContent = formatNumber(score);
+  hudBest.textContent = formatNumber(best);
+  hudLevel.textContent = String(level);
+  streakBadge.textContent = `STREAK ${streak}`;
+  streakBadge.classList.toggle('is-hot', streak >= 3);
+}
+
+function openGame(gameId, { isDaily = false } = {}) {
+  const meta = GAME_META[gameId];
+  if (!meta) return;
+
+  teardownGame();
+  audio.unlock();
+  audio.uiClick();
+
+  activeGameId = gameId;
+  activeIsDaily = Boolean(isDaily);
+  activeDailyInfo = getDailyChallenge();
+  showView('play');
+
+  hudScore.textContent = '0';
+  hudBest.textContent = formatNumber(storage.getBest(gameId));
+  hudLevel.textContent = '1';
+  streakBadge.textContent = 'STREAK 0';
+  streakBadge.classList.remove('is-hot');
+  dailyPill.classList.toggle('is-visible', activeIsDaily);
+
+  // Prepare Ready/Onboarding Overlay
+  const colorBg = {
+    coral: 'var(--coral)',
+    sky: 'var(--sky)',
+    mint: 'var(--mint)'
+  }[meta.color];
+  readyIcon.style.background = colorBg;
+  readyIcon.innerHTML = GAME_ICONS_SVG[gameId];
+  readyDailyBadge.hidden = !activeIsDaily;
+  readyTitle.textContent = meta.title;
+  readyDesc.textContent = meta.howTo;
+
+  overlayReady.hidden = false;
+  overlayPause.hidden = true;
+  overlayGameOver.hidden = true;
+  gameState = 'ready';
+
+  startRunBtn.focus();
+}
+
+function startActiveRun() {
+  if (!activeGameId) return;
+  audio.unlock();
+  audio.uiClick();
+  triggerHaptic(storage.getSettings().haptics, 10);
+
+  if (activeGameInstance) {
+    activeGameInstance.destroy();
+    activeGameInstance = null;
+  }
+
+  overlayReady.hidden = true;
+  overlayPause.hidden = true;
+  overlayGameOver.hidden = true;
+  gameState = 'playing';
+  if (document.activeElement && typeof document.activeElement.blur === 'function') {
+    document.activeElement.blur();
+  }
+
+  const factory = GAME_FACTORIES[activeGameId];
+  activeGameInstance = factory(gameStage, {
+    isDaily: activeIsDaily,
+    seed: activeIsDaily ? activeDailyInfo.seed : null,
+    getSettings: () => storage.getSettings(),
+    onHud: updateHud,
+    onFeedback: showFeedback,
+    onGameOver: handleGameOver
+  });
+  activeGameInstance.start();
+}
+
+function togglePause() {
+  if (!activeGameInstance) return;
+  if (gameState === 'playing') {
+    gameState = 'paused';
+    activeGameInstance.pause();
+    overlayPause.hidden = false;
+    resumeRunBtn.focus();
+  } else if (gameState === 'paused') {
+    gameState = 'playing';
+    overlayPause.hidden = true;
+    activeGameInstance.resume();
+  }
+}
+
+function handleGameOver({ score, level, maxStreak, extraLabel, extraValue }) {
+  gameState = 'gameover';
+  const saved = storage.recordRun({
+    gameId: activeGameId,
+    score,
+    level,
+    maxStreak,
+    isDaily: activeIsDaily,
+    dateKey: activeDailyInfo.dateKey
+  });
+
+  lastResult = {
+    gameId: activeGameId,
+    title: GAME_META[activeGameId].title,
+    score,
+    best: saved.best,
+    level,
+    maxStreak,
+    isDaily: activeIsDaily,
+    dateKey: activeDailyInfo.dateKey
+  };
+
+  newBestBadge.hidden = !saved.isNewBest;
+  gameOverSubtitle.textContent = saved.isNewBest
+    ? 'You crushed your previous personal record!'
+    : activeIsDaily && saved.isNewDailyBest
+      ? 'New best for today’s Daily Challenge!'
+      : score === 0
+        ? 'Give it another tap — warm up complete!'
+        : `Solid run on Level ${level}!`;
+
+  resScore.textContent = formatNumber(score);
+  resBest.textContent = formatNumber(saved.best);
+  resExtra.textContent = formatNumber(extraValue ?? maxStreak);
+  resExtraLbl.textContent = extraLabel || 'Streak';
+
+  overlayGameOver.hidden = false;
+  replayRunBtn.focus();
+}
+
+async function handleShareScore() {
+  if (!lastResult) return;
+  const tag = lastResult.isDaily ? `Daily Challenge (${lastResult.dateKey})` : lastResult.title;
+  const text = `I scored ${formatNumber(lastResult.score)} pts in ${tag} on Tap Rush Arcade! (Lv ${lastResult.level} · Best streak ${lastResult.maxStreak}) Can you beat it?`;
+  const result = await shareScoreText('Tap Rush Arcade Score', text);
+  if (result.ok && result.method === 'clipboard') {
+    showToast('Score copied to clipboard!');
+  } else if (result.ok && result.method === 'share') {
+    showToast('Thanks for sharing!');
+  } else if (result.method === 'none') {
+    showToast('Sharing unavailable on this browser.');
+  }
+}
+
+// ============================================================================
+// Wire Events
+// ============================================================================
+
+brandHomeBtn.addEventListener('click', () => {
+  audio.unlock();
+  audio.uiClick();
+  showView('home');
+});
+
+backHomeBtn.addEventListener('click', () => {
+  audio.uiClick();
+  showView('home');
+});
+
+soundToggleBtn.addEventListener('click', () => {
+  const next = !storage.getSettings().sound;
+  storage.updateSettings({ sound: next });
+  syncSettingsUI();
+  if (next) {
+    audio.unlock();
+    audio.uiClick();
+  }
+  showToast(next ? 'Sound on' : 'Sound muted');
+});
+
+prefSoundBtn.addEventListener('click', () => {
+  const next = !storage.getSettings().sound;
+  storage.updateSettings({ sound: next });
+  syncSettingsUI();
+  if (next) {
+    audio.unlock();
+    audio.uiClick();
+  }
+});
+
+prefHapticsBtn.addEventListener('click', () => {
+  const next = !storage.getSettings().haptics;
+  storage.updateSettings({ haptics: next });
+  syncSettingsUI();
+  if (next) triggerHaptic(true, 18);
+  showToast(next ? 'Haptics enabled' : 'Haptics disabled');
+});
+
+resetScoresBtn.addEventListener('click', () => {
+  if (!resetArmed) {
+    resetArmed = true;
+    resetScoresBtn.textContent = 'Tap Again to Confirm Reset';
+    resetScoresBtn.classList.add('btn-coral');
+    resetScoresBtn.classList.remove('btn-secondary');
+    clearTimeout(resetArmTimer);
+    resetArmTimer = setTimeout(() => {
+      resetArmed = false;
+      resetScoresBtn.textContent = 'Reset Local Scores';
+      resetScoresBtn.classList.remove('btn-coral');
+      resetScoresBtn.classList.add('btn-secondary');
+    }, 3500);
+    return;
+  }
+  resetArmed = false;
+  clearTimeout(resetArmTimer);
+  storage.resetAllScores();
+  resetScoresBtn.textContent = 'Reset Local Scores';
+  resetScoresBtn.classList.remove('btn-coral');
+  resetScoresBtn.classList.add('btn-secondary');
+  refreshHome();
+  renderLeaderboard();
+  showToast('Local scores cleared.');
+});
+
+// Home launchers
+playDailyBtn.addEventListener('click', () => {
+  openGame(activeDailyInfo.gameId, { isDaily: true });
+});
+
+document.querySelectorAll('[data-game]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    openGame(btn.dataset.game, { isDaily: false });
+  });
+});
+
+// Bottom nav
+document.querySelectorAll('[data-nav]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    audio.unlock();
+    audio.uiClick();
+    showView(btn.dataset.nav);
+  });
+});
+
+// Leaderboard tabs
+document.querySelectorAll('[data-lb-tab]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    audio.uiClick();
+    activeLbTab = btn.dataset.lbTab;
+    renderLeaderboard();
+  });
+});
+
+// Play overlays & toolbar
+startRunBtn.addEventListener('click', startActiveRun);
+readyHomeBtn.addEventListener('click', () => showView('home'));
+pauseGameBtn.addEventListener('click', togglePause);
+restartGameBtn.addEventListener('click', () => {
+  if (activeGameId) startActiveRun();
+});
+resumeRunBtn.addEventListener('click', togglePause);
+pauseRestartBtn.addEventListener('click', startActiveRun);
+pauseHomeBtn.addEventListener('click', () => showView('home'));
+replayRunBtn.addEventListener('click', startActiveRun);
+shareScoreBtn.addEventListener('click', handleShareScore);
+overHomeBtn.addEventListener('click', () => showView('home'));
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  if (currentView !== 'play') return;
+
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    if (gameState === 'playing') togglePause();
+    else showView('home');
+    return;
+  }
+
+  if (e.key === 'p' || e.key === 'P') {
+    if (gameState === 'playing' || gameState === 'paused') {
+      e.preventDefault();
+      togglePause();
+    }
+    return;
+  }
+
+  if (e.key === 'r' || e.key === 'R') {
+    if (gameState === 'playing' || gameState === 'paused' || gameState === 'gameover') {
+      e.preventDefault();
+      startActiveRun();
+    }
+    return;
+  }
+
+  if (gameState === 'ready' && (e.code === 'Space' || e.key === 'Enter')) {
+    // Let focused Back button work normally
+    if (document.activeElement === readyHomeBtn) return;
+    e.preventDefault();
+    startActiveRun();
+    return;
+  }
+
+  if (gameState === 'playing' && activeGameInstance && activeGameInstance.handleKey) {
+    activeGameInstance.handleKey(e);
+  }
+});
+
+// Auto-pause when tab becomes hidden
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && gameState === 'playing') {
+    togglePause();
+  }
+});
+
+// PWA install prompt
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  installBanner.classList.add('is-visible');
+});
+
+installAppBtn.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice.catch(() => {});
+  deferredInstallPrompt = null;
+  installBanner.classList.remove('is-visible');
+});
+
+window.addEventListener('appinstalled', () => {
+  installBanner.classList.remove('is-visible');
+  showToast('Tap Rush Arcade installed!');
+});
+
+// Service Worker registration
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+// Initial boot
+syncSettingsUI();
+refreshHome();
+
+})();
+
+</script>
+</body>
+</html>
